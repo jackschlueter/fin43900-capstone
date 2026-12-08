@@ -1,0 +1,11 @@
+{
+  "cash": 20207,
+  "excess_cash_treatment": {
+    "method": "above_minimum",
+    "minimum_cash_millions": 10000
+  },
+  "debt": 6162,
+  "lease_liabilities": 4019,
+  "leases_as_debt": false,
+  "diluted_shares_at_valuation_date": 443.603349
+}

@@ -1,0 +1,24 @@
+FCFF year 1: 8473.8357
+FCFF year 2: 9029.5753
+FCFF year 3: 9621.7619
+FCFF year 4: 10252.7859
+FCFF year 5: 10925.1944
+Present value of 5 explicit FCFF: 37780.2024
+Terminal value at year 5: 208387.9665
+Present value of terminal value: 139227.8849
+Enterprise value: 177008.0873
+Equity value: 185364.0873
+Value per diluted share: 416.7330
+PV of terminal value as share of enterprise value: 0.7866
+
+Sensitivity grid: value per diluted share
+WACC \ terminal growth            2%          3%          4%
+9%                            334.96      376.39      434.39
+10%                           294.58      324.54      364.48
+11%                           263.20      285.67      314.56
+
+Reverse DCF: uniform shift to all five explicit growth rates
+Target share price: 902.75
+Held fixed: starting FCFF=7952.3, WACC=8.40%, terminal growth=3.00%, cash=14161.0, debt=5805.0, diluted shares=444.803
+Search bracket: -5.00% to +10.00%
+No solution in this bracket.

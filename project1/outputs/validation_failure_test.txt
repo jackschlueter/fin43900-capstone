@@ -1,0 +1,7 @@
+Deliberate failure test: terminal growth above base WACC
+Base WACC: 8.5101%
+Invalid terminal growth supplied in memory: 9.5101%
+Base RONIC: 25.00%
+Saved input files were not edited.
+Stopped with ValueError: Terminal growth 9.5101% must be below WACC 8.5101% and above -100%
+PASS: valuation rejected invalid terminal growth.

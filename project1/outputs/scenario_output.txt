@@ -1,0 +1,14 @@
+Costco downside scenario: membership_erosion
+Valuation date: 2026-10-16
+WACC: 8.5101%; RONIC: 25.00%
+Amounts: USD millions except value per share.
+Scenario changes only the listed drivers for FY2027–FY2031; all other assumptions stay at base.
+
+FY2031 measure                          Base      membership_erosion
+Revenue                           445,432.68              424,425.54
+EBIT                               16,861.89               15,698.36
+FCFF                                8,956.88                8,207.55
+Value per share                      $365.52                 $340.64
+
+PASS: filing, opening balance sheet, every forecast-year articulation, terminal-growth domain, WACC/growth monotonicity, and bridge
+PASS: filing, opening balance sheet, every forecast-year articulation, terminal-growth domain, WACC/growth monotonicity, and bridge

@@ -1,0 +1,55 @@
+Costco FCFF reconciliation | FY2026 actual vs FY2027 forecast | USD millions
+FY2026 source: https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm
+Difference = FY2027 forecast minus FY2026 actual; FLAG means absolute difference > $500m.
+Cash-flow signs: positive = cash inflow / FCFF increase; negative = cash outflow / FCFF decrease.
+Inventories: increase = outflow; receivables: increase = outflow.
+Accounts payable: increase = inflow; accrued liabilities: increase = inflow.
+Deferred membership fees: increase = inflow; other current assets: increase = outflow;
+other current liabilities: increase = inflow.
+Taxes on EBIT are derived from reported EBIT and the FY2026 effective tax rate;
+the 10-K reports tax on total pretax income, not a separate tax-on-EBIT line.
+
+Requested line-by-line comparison (cash-flow contribution signs)
+This table is partial and does not sum to FCFF because FY2026 individual cash-flow lines are unavailable.
+Line                                                   FY2026 actual FY2027 forecast      Difference  Flag
+Operating income (EBIT)                                    11,685.00       12,393.99         +708.99  FLAG > $500m
+Taxes on EBIT (derived, negative)                          -2,885.24       -3,098.50         -213.25  
+D&A addback                                                 2,674.00        2,993.17         +319.17  
+Stock-based compensation addback                              924.00            0.00         -924.00  FLAG > $500m
+Deferred taxes + other noncash addbacks                       673.00            0.00         -673.00  FLAG > $500m
+Inventories cash effect                                    -1,153.00       -1,787.25         -634.25  FLAG > $500m
+Receivables cash effect                                 NOT REPORTED         -310.66             N/A  MISSING FY2026 LINE
+Accounts payable cash effect                                2,755.00        1,810.08         -944.92  FLAG > $500m
+Accrued liabilities cash effect                         NOT REPORTED          695.98             N/A  MISSING FY2026 LINE
+Deferred membership fees cash effect                    NOT REPORTED          247.58             N/A  MISSING FY2026 LINE
+Other current assets/liabilities cash effect            NOT REPORTED          443.79             N/A  MISSING FY2026 LINE
+Capex cash effect                                          -6,435.00       -7,383.62         -948.62  FLAG > $500m
+FCFF                                                        9,491.20        6,004.58       -3,486.62  FLAG > $500m
+
+Reported FY2026 aggregate other operating assets/liabilities: +718.00.
+This aggregate cannot be split into the missing individual cash-flow rows from the 10-K.
+Forecast pro-forma SBC expense: 995.18; forecast FCFF EXCLUDES its addback.
+The forecast also has no separate deferred-tax, other noncash, or lease-expense addbacks.
+
+Exact aggregate bridge (reported FY2026 lines; no individual WC estimates)
+FY2026 starts with net income plus after-tax interest; FY2027 starts with EBIT after tax.
+These starting lines have different income and tax bases; their difference is not solely EBIT change.
+Cash-flow contribution                                 FY2026 actual FY2027 forecast      Difference  Flag
+Net income + after-tax interest / EBIT after tax            9,335.20        9,295.49          -39.70  
+D&A                                                         2,674.00        2,993.17         +319.17  
+SBC addback                                                   924.00            0.00         -924.00  FLAG > $500m
+Noncash lease expense addback                                 318.00            0.00         -318.00  
+Deferred taxes + other noncash addbacks                       355.00            0.00         -355.00  
+Operating asset/liability cash changes                      2,320.00        1,099.53       -1,220.47  FLAG > $500m
+Capex                                                      -6,435.00       -7,383.62         -948.62  FLAG > $500m
+FCFF                                                        9,491.20        6,004.58       -3,486.62  FLAG > $500m
+
+The FY2026 operating asset/liability aggregate can include items beyond forecast NWC.
+FY2026 reported operating asset/liability cash effect: +2,320.00.
+Forecast FY2027 working-capital cash inflow: +1,099.53.
+The forecast working-capital sign is positive overall; it is not flipped.
+Removing all FY2026 non-D&A noncash addbacks mechanically gives 7,894.20; this is a definition check, not a revised valuation input.
+
+STOP: The requested full individual working-capital reconciliation is unavailable.
+Missing separately reported FY2026 cash-flow lines: receivables; accrued liabilities (payroll and member rewards); deferred membership fees; other current assets/liabilities.
+No balances were converted into cash-flow estimates; no model, input, or assumption changed.

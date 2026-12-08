@@ -1,0 +1,49 @@
+{
+  "valuation_date": "2026-10-16",
+  "base_year": 2026,
+  "source": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+  "units": "USD millions except paid members (millions), warehouse footprint (square feet per warehouse), rates, and per-share amounts",
+  "review_record": "records/COST_FY2026_forecast_assumption_review.md",
+  "terminal_growth_grid": [0.02, 0.025, 0.03, 0.04],
+  "terminal_ronic_cases": {
+    "low": {
+      "value": 0.085,
+      "basis": "Equals base WACC; terminal growth creates no value"
+    },
+    "base": {
+      "value": 0.25,
+      "basis": "Forecast judgment; modest decline from 28% FY2026 ROIC"
+    },
+    "high": {
+      "value": 0.28,
+      "basis": "FY2026 measured ROIC from the model"
+    }
+  },
+  "base_assumptions": {
+    "SALES_GROWTH": 0.08,
+    "BASE_PAID_MEMBER_GROWTH": 0.04,
+    "PAID_MEMBER_GROWTH": 0.04,
+    "OPENING_WAREHOUSE_SQFT_PER_STORE": 148000.0,
+    "WAREHOUSE_SQFT_PER_STORE": 148000.0,
+    "FEE_GROWTH": 0.08,
+    "MERCHANDISE_GROSS_MARGIN": 0.111,
+    "SGA_TO_GROSS_PROFIT": 0.705,
+    "INVENTORY_DAYS": 27.0,
+    "DEPRECIATION_TO_PPE": 0.084,
+    "CAPEX_TO_SALES": 0.023,
+    "TAX_RATE": 0.25,
+    "RECEIVABLES_TO_SALES": 0.0133,
+    "OTHER_CURRENT_ASSETS_TO_SALES": 0.0067,
+    "ACCOUNTS_PAYABLE_TO_MERCH_COST": 0.0855,
+    "ACCRUED_PAYROLL_TO_SALES": 0.019,
+    "MEMBER_REWARDS_TO_SALES": 0.0102,
+    "DEFERRED_FEES_TO_FEES": 0.51,
+    "OTHER_CURRENT_LIABS_TO_SALES": 0.025,
+    "SBC_TO_SALES": 0.0031,
+    "INTEREST_TO_DEBT": 0.0243,
+    "MINIMUM_CASH": 10000.0,
+    "COST_OF_EQUITY": 0.1,
+    "TERMINAL_GROWTH": 0.025,
+    "SHARES_MILLIONS": 443.603349
+  }
+}

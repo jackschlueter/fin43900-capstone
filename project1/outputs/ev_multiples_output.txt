@@ -1,0 +1,29 @@
+EV multiples | COST and BJ
+Amounts: USD millions except price and diluted EPS (USD/share); shares in millions.
+Debt excludes lease liabilities for both companies, matching the DCF debt bridge.
+Cash means all cash and cash equivalents for this multiples comparison.
+
+Definitions
+Measure       Formula
+Market cap    Share price × shares outstanding
+EV            Market cap + total debt − cash and equivalents (leases excluded)
+EBITDA        Operating income (EBIT) + depreciation and amortization
+EV/EBITDA     EV ÷ EBITDA
+P/E           Share price ÷ diluted EPS
+COST EV/share BJ EV/EBITDA × COST EBITDA − COST debt + COST cash, all ÷ COST shares
+COST P/E/share BJ P/E × COST diluted EPS
+
+Company calculations
+Company     Period end    Price as of       Market cap               EV         EBITDA     EV/EBITDA         P/E
+COST        2026-08-30     2026-10-16       438,303.67       424,258.67      14,359.00        29.55x      47.64x
+BJ          2026-08-01     2026-10-16        13,004.10        13,603.36       1,159.03        11.74x      22.53x
+
+COST value implied by BJ
+  BJ EV/EBITDA: 11.74x
+  COST implied EV: 168,529.42 USD millions
+  − COST debt: 6,162.00 USD millions
+  + COST cash and equivalents: 20,207.00 USD millions
+  COST implied value/share from BJ EV/EBITDA: $412.01
+  BJ P/E: 22.53x
+  COST implied value/share from BJ P/E: $467.67
+PASS: all dated inputs present; EV and EBITDA positive

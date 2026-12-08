@@ -1,0 +1,71 @@
+Costco FY2027–FY2031 FCFF build | USD millions
+Source: saved FY2026-based three-statement pro-forma
+
+FY2027
+  EBIT                                         12,393.99
+  × (1 − tax rate 25.00%) = EBIT after tax       9,295.49
+  + D&A                                         2,993.17
+  − capital spending                            7,383.62
+  − increase in operating NWC                  -1,099.53
+  = FCFF                                        6,004.58
+
+FY2028
+  EBIT                                         13,385.51
+  × (1 − tax rate 25.00%) = EBIT after tax      10,039.13
+  + D&A                                         3,361.97
+  − capital spending                            7,974.30
+  − increase in operating NWC                  -1,401.80
+  = FCFF                                        6,828.60
+
+FY2029
+  EBIT                                         14,456.35
+  × (1 − tax rate 25.00%) = EBIT after tax      10,842.26
+  + D&A                                         3,749.41
+  − capital spending                            8,612.25
+  − increase in operating NWC                  -1,513.95
+  = FCFF                                        7,493.37
+
+FY2030
+  EBIT                                         15,612.86
+  × (1 − tax rate 25.00%) = EBIT after tax      11,709.64
+  + D&A                                         4,157.88
+  − capital spending                            9,301.23
+  − increase in operating NWC                  -1,635.06
+  = FCFF                                        8,201.36
+
+FY2031
+  EBIT                                         16,861.89
+  × (1 − tax rate 25.00%) = EBIT after tax      12,646.42
+  + D&A                                         4,589.93
+  − capital spending                           10,045.33
+  − increase in operating NWC                  -1,765.87
+  = FCFF                                        8,956.88
+
+Enterprise valuation at base WACC
+  Base WACC: 8.4760%
+  Terminal growth: 2.50%
+  PV five-year FCFF: 29,095.49
+  Terminal value at FY2031: 153,626.83
+  PV terminal value: 102,281.70
+  Enterprise value: 131,377.19
+
+Enterprise-to-equity bridge
+  Enterprise value: 131,377.19
+  + eligible excess cash: 10,207.00
+  − reported debt: 6,162.00
+  − lease liabilities treated as debt: 0.00
+  Equity value: 135,422.19
+  Diluted shares at valuation date (millions): 443.603
+  Value per share: $305.28
+  PV terminal value / EV: 77.85%
+
+WACC by terminal growth | value per diluted share
+WACC                     2.00%         2.50%         3.00%         4.00%
+low 8.1261%            $302.82       $324.25       $349.86       $419.70
+base 8.4760%           $286.44       $305.28       $327.56       $387.05
+high 8.6687%           $278.15       $295.75       $316.45       $371.16
+
+Reverse DCF against 2026-10-16 close $989.11
+  Market-implied enterprise value: 434,727.51
+  Implied perpetual terminal growth, holding five FCFF years fixed: 6.90%
+PASS: terminal-growth domain, monotonicity, and bridge checks

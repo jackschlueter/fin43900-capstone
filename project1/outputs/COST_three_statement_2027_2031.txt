@@ -1,0 +1,54 @@
+Costco three-statement forecast | FY2026 filed opening | USD millions
+Assumptions reviewed against FY2026 actuals in data/COST_FY2026_forecast_assumptions.json
+FY2027–FY2031 debt maturities: reported FY2026 10-K Note 4
+
+Income statement
+USD millions                                2027          2028          2029          2030          2031
+Net sales                              321,026.8     346,708.9     374,445.6     404,401.3     436,753.4
+Membership fees                          6,379.6       6,889.9       7,441.1       8,036.4       8,679.3
+Total revenue                          327,406.3     353,598.8     381,886.7     412,437.7     445,432.7
+Merchandise costs                      285,392.8     308,224.2     332,882.1     359,512.7     388,273.7
+SG&A                                    29,619.5      31,989.1      34,548.2      37,312.1      40,297.1
+Operating income                        12,394.0      13,385.5      14,456.4      15,612.9      16,861.9
+Interest expense                           122.4          95.1          93.4          70.5          47.3
+Pretax income                           12,271.6      13,290.4      14,362.9      15,542.4      16,814.6
+Tax                                      3,067.9       3,322.6       3,590.7       3,885.6       4,203.7
+Net income                               9,203.7       9,967.8      10,772.2      11,656.8      12,611.0
+
+Balance sheet
+USD millions                                2027          2028          2029          2030          2031
+Cash                                    23,869.8      30,627.1      37,914.4      44,312.9      53,073.3
+Short investments                        1,094.0       1,094.0       1,094.0       1,094.0       1,094.0
+Receivables                              4,269.7       4,611.2       4,980.1       5,378.5       5,808.8
+Inventory                               21,111.2      22,800.1      24,624.2      26,594.1      28,721.6
+Other current assets                     2,150.9       2,322.9       2,508.8       2,709.5       2,926.2
+PP&E                                    40,023.4      44,635.8      49,498.6      54,642.0      60,097.4
+ROU assets                               2,697.0       2,697.0       2,697.0       2,697.0       2,697.0
+Other long assets                        4,133.0       4,133.0       4,133.0       4,133.0       4,133.0
+Total assets                            99,349.0     112,921.2     127,450.1     141,561.0     158,551.4
+Accounts payable                        24,401.1      26,353.2      28,461.4      30,738.3      33,197.4
+Accrued payroll                          6,099.5       6,587.5       7,114.5       7,683.6       8,298.3
+Member rewards                           3,274.5       3,536.4       3,819.3       4,124.9       4,454.9
+Deferred fees                            3,253.6       3,513.9       3,795.0       4,098.6       4,426.5
+Other current liabilities                8,025.7       8,667.7       9,361.1      10,110.0      10,918.8
+Debt including current portion           3,912.0       3,912.0       3,776.0       2,026.0       1,865.0
+Long-term operating lease liabs          2,414.0       2,414.0       2,414.0       2,414.0       2,414.0
+Other long liabilities                   2,962.0       2,962.0       2,962.0       2,962.0       2,962.0
+Total liabilities                       54,342.3      57,946.7      61,703.3      64,157.5      68,536.9
+Equity                                  45,006.7      54,974.5      65,746.7      77,403.5      90,014.5
+
+Cash flow and checks
+USD millions                                2027          2028          2029          2030          2031
+Operating cash flow                     14,291.6      15,806.4      17,196.3      18,703.4      20,320.7
+Capital spending                         7,383.6       7,974.3       8,612.2       9,301.2      10,045.3
+Net investing cash flow                 -7,383.6      -7,974.3      -8,612.2      -9,301.2     -10,045.3
+Net financing cash flow                 -3,245.2      -1,074.8      -1,296.8      -3,003.6      -1,514.9
+Ending cash                             23,869.8      30,627.1      37,914.4      44,312.9      53,073.3
+Increase in operating NWC               -1,099.5      -1,401.8      -1,513.9      -1,635.1      -1,765.9
+Balance-sheet gap                            0.0           0.0           0.0           0.0           0.0
+Cash roll-forward gap                        0.0           0.0           0.0           0.0           0.0
+PP&E roll-forward gap                        0.0           0.0           0.0           0.0           0.0
+Debt roll-forward gap                        0.0           0.0           0.0           0.0           0.0
+Equity roll-forward gap                     -0.0           0.0          -0.0          -0.0           0.0
+
+PASS: filing, opening balance sheet, and every forecast-year articulation

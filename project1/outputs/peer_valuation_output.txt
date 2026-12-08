@@ -1,0 +1,14 @@
+Costco P/E Comparable-Company Valuation — Lab 07
+===================================================
+Target: Costco Wholesale Corporation (COST)
+Target Aug. 31, 2026 close: $943.89
+Target annual reported GAAP diluted EPS: $18.21
+
+BJ's Wholesale Club Holdings, Inc. (BJ): $90.65 / $4.38 = 20.696347x
+
+One valid peer: reference estimate, not a peer range.
+Reference peer: BJ at 20.696347x
+Costco implied price: $376.88
+
+Peer-removal sensitivity
+Remove BJ: no estimate (no usable peers remain)

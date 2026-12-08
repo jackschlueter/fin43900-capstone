@@ -1,0 +1,22 @@
+{
+  "COST": {
+    "share_price": {"value": 989.11, "source": "StockAnalysis October 16 close: https://stockanalysis.com/stocks/cost/history/", "as_of": "2026-10-16"},
+    "shares_outstanding": {"value": 443.129349, "source": "FY2026 10-K cover, 443,129,349 shares outstanding; https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm", "as_of": "2026-09-29"},
+    "total_debt": {"value": 6162, "source": "FY2026 10-K balance sheet: 2,248 current portion + 3,914 long-term debt; lease liabilities excluded; https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm", "as_of": "2026-08-30"},
+    "cash_and_equivalents": {"value": 20207, "source": "FY2026 10-K balance sheet, cash and cash equivalents; https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm", "as_of": "2026-08-30"},
+    "operating_income": {"value": 11685, "source": "FY2026 10-K income statement, operating income; https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm", "as_of": "2026-08-30"},
+    "depreciation_and_amortization": {"value": 2674, "source": "FY2026 10-K cash flow statement, depreciation and amortization; https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm", "as_of": "2026-08-30"},
+    "diluted_eps": {"value": 20.76, "source": "FY2026 10-K income statement, diluted earnings per share; https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm", "as_of": "2026-08-30"},
+    "fiscal_period_end": {"value": "2026-08-30", "source": "FY2026 annual period; https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm", "as_of": "2026-08-30"}
+  },
+  "BJ": {
+    "share_price": {"value": 102.95, "source": "StockAnalysis October 16 close: https://stockanalysis.com/stocks/bj/history/", "as_of": "2026-10-16"},
+    "shares_outstanding": {"value": 126.314692, "source": "August 1, 2026 10-Q cover, 126,314,692 shares outstanding on August 20; https://www.sec.gov/Archives/edgar/data/1531152/000153115226000057/bj-20260801.htm", "as_of": "2026-08-20"},
+    "total_debt": {"value": 629.245, "source": "August 1, 2026 10-Q balance sheet: 230.000 short-term + 399.245 long-term carrying debt; lease liabilities excluded; https://www.sec.gov/Archives/edgar/data/1531152/000153115226000057/bj-20260801.htm", "as_of": "2026-08-01"},
+    "cash_and_equivalents": {"value": 29.982, "source": "August 1, 2026 10-Q balance sheet, cash and cash equivalents; https://www.sec.gov/Archives/edgar/data/1531152/000153115226000057/bj-20260801.htm", "as_of": "2026-08-01"},
+    "operating_income": {"value": 856.699, "source": "TTM = FY2025 10-K 816.604 + 2026 first 26 weeks 10-Q 460.270 - 2025 first 26 weeks 420.175; https://www.sec.gov/Archives/edgar/data/1531152/000153115226000007/bj-20260131.htm and https://www.sec.gov/Archives/edgar/data/1531152/000153115226000057/bj-20260801.htm", "as_of": "2026-08-01"},
+    "depreciation_and_amortization": {"value": 302.331, "source": "TTM = FY2025 10-K 288.594 + 2026 first 26 weeks 10-Q 155.335 - 2025 first 26 weeks 141.598; https://www.sec.gov/Archives/edgar/data/1531152/000153115226000007/bj-20260131.htm and https://www.sec.gov/Archives/edgar/data/1531152/000153115226000057/bj-20260801.htm", "as_of": "2026-08-01"},
+    "diluted_eps": {"value": 4.57, "source": "Approximate TTM from reported rounded EPS: FY2025 10-K 4.38 + 2026 first 26 weeks 10-Q 2.46 - 2025 first 26 weeks 2.27; https://www.sec.gov/Archives/edgar/data/1531152/000153115226000007/bj-20260131.htm and https://www.sec.gov/Archives/edgar/data/1531152/000153115226000057/bj-20260801.htm", "as_of": "2026-08-01"},
+    "fiscal_period_end": {"value": "2026-08-01", "source": "TTM ended August 1, 2026: FY2025 ended January 31, 2026 10-K plus 26 weeks ended August 1, 2026 less 26 weeks ended August 2, 2025 from 10-Q; https://www.sec.gov/Archives/edgar/data/1531152/000153115226000007/bj-20260131.htm and https://www.sec.gov/Archives/edgar/data/1531152/000153115226000057/bj-20260801.htm", "as_of": "2026-08-01"}
+  }
+}

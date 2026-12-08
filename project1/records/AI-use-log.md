@@ -1,0 +1,67 @@
+# AI-use log
+
+2026-10-19 — Codex ran `src/dcf.py`, `src/costco_peer_valuation.py`, and `src/costco_beta.py` and saved their results to `outputs/dcf_output.txt`, `outputs/peer_valuation_output.txt`, and `outputs/beta_output.txt`.
+
+2026-10-19 — Codex checked the FY2026 10-K filing date, recorded October 16 market inputs, and reran weekly and monthly beta with data cut off on that date.
+Review (Jack, 10/19):** Accepted. Damodaran's implied ERP is the standard market-based source, and the October 1 figure was the latest available before my October 16 valuation date. A historical ERP would rely on past returns rather than current prices.
+
+2026-10-19 — Codex sourced and recorded Damodaran's October 1, 2026 implied U.S. equity risk premium for the WACC inputs.
+**Review (Jack, 10/19):** Corrected. The 2.43% historical rate was below the 5.09% risk-free rate, which can't be a market borrowing cost. Replaced with 5.70% (Treasury + AA spread). See the 10/19 cost-of-debt entry.
+
+2026-10-19 — Codex calculated Costco's historical pretax and after-tax cost of debt from FY2026 10-K interest expense, average FY2025–FY2026 balance-sheet debt, and the model's 25% tax rate; recorded the inputs in `data/wacc_inputs.json`.
+
+2026-10-19 — Codex recorded a WACC expectation before calculating it, then calculated October 16 equity capitalization, debt and equity weights, and the beta-range WACC in `data/wacc_inputs.json`.
+**Review (Jack, 10/19):** Accepted as recorded. My pre-run prediction was qualitative (value rises) with no numeric estimate. Because that is weaker than the assignment asks, I am completing a new AI-off numeric Locked Changed-Input Record on the FY2026 model.
+
+2026-10-19 — Codex reconciled Costco's current and noncurrent debt with its separately reported lease liabilities, documented the debt convention in `records/COST_debt_policy.md`, and tied the active WACC debt amount to the enterprise-to-equity bridge amount.
+
+2026-10-19 — Codex extracted FY2026 reported balance-sheet, income-statement, cash-flow, membership, and lease figures from Costco's filed 10-K into `data/COST_FY2026_reported_inputs.json` and checked the statement reconciliations. The forecast and DCF were not rebased in this step.
+**Review (Jack, 10/19):** Accepted. 5.70% is a same-date market proxy. For beta, I show a range (0.744 weekly raw to 0.875 monthly raw) instead of picking the lowest. The adjusted 0.828 base sits inside that range, and my outside check (StockAnalysis, 0.87) was closer to adjusted than raw.
+
+
+2026-10-19 — Codex initialized a local Git repository, committed the FY2025 DCF baseline and an honest pre-run WACC changed-input record, changed only `WACC` from 10% to 8.4% in `src/dcf.py`, and saved the run to `outputs/dcf_wacc_8_4_output.txt`. The record notes that the user's pre-run prediction was qualitative and no numeric AI-off estimate was supplied.
+**Review (Jack, 10/19):** Accepted 25% as base. It allows some decline from the 28% measured FY2026 ROIC while reflecting Costco's membership advantage. The $60–$65 prediction was Codex's, not AI-off, so I am not counting it as my directional test.
+
+2026-10-19 — Codex archived the FY2025 DCF and three-statement model, built a FY2027–FY2031 pro-forma from FY2026 filed data while preserving all saved forecast assumptions, created a source-linked FCFF DCF, and saved its five-year FCFF build. The DCF stops before valuation because all bridge fields and the base WACC remain unset; no bridge or assumption values were chosen by Codex.
+**Review (Jack, 10/19):** Accepted. I chose 8.5% (≈ WACC, growth creates no value), 25% base, and 28% (measured ROIC as ceiling). The low case nearly matching the old terminal method ($302.78 vs $303.55) confirms the math is consistent.
+
+2026-10-19 — Codex filled `data/bridge_inputs.json` from Costco's FY2026 10-K, used the existing $10 billion minimum-cash assumption to estimate excess cash, kept leases outside debt consistently with the WACC policy, and estimated an October 16 diluted share denominator from the latest reported outstanding shares plus FY2026 incremental RSU dilution. The estimate and its date limitation are documented in `records/COST_bridge_inputs_decision.md`.
+
+2026-10-19 — Codex reviewed each FY2025-era forecast driver against Costco's FY2026 10-K, recorded reported ratios and independent forward judgments in `records/COST_FY2026_forecast_assumption_review.md`, created separate active FY2026 forecast assumptions, and reran the linked three-statement model and FCFF build. The historical FY2025 sensitivity inputs were left unchanged. The FCFF valuation still stops at the unset base WACC.
+**Review (Jack, 10/19):** Accepted after checking: [confirm you checked COST and BJ prices against StockAnalysis for Oct 16, and BJ's TTM figures against its 10-Q]. EV excludes leases, matching my bridge.
+**Review (Jack, 10/19):** [Accepted / Changed]. Initiate line: [keep or change, and why]. Do-not-initiate line: [...]. Removed outdated wording about "resolving the forecast cash-flow drop," since that was resolved.
+
+2026-10-19 — Codex selected the adjusted-weekly-beta 8.4760% base WACC from the saved dated WACC inputs, reran `src/COST_three_statement_2027_2031.py` and `src/fcff_dcf.py`, and saved the complete FCFF DCF to `outputs/fcff_dcf_output.txt`. Codex compared the $305.28/share result with both the old August 31 $943.89 benchmark and the October 16 $989.11 close, documented that the gap widened, and recorded the attribution limits and reverse DCF in `records/COST_FY2026_FCFF_DCF_run_2026-10-19.md`.
+**Review (Jack, 10/19):** Accepted. 3% member growth is below FY2026's 3.83% and FY2025's 6.30%. 10.8% margin is 30 bps below base and below FY2024's 10.92%. After an AI challenge (Claude) that the downside barely moved value, I added a combined estimate with RONIC at WACC (~$280, not run).
+
+2026-10-19 — Codex corrected the active valuation discussion to use only the October 16 $989.11 close and checked FY2026 actual FCFF from the 10-K: $15,817 million operating cash flow plus $109.20 million after-tax interest less $6,435 million capex equals $9,491.20 million. It documented the $3,486.62 million drop to forecast FY2027 FCFF in `records/COST_FY2026_actual_FCFF_check.md` without changing forecast inputs or model logic.
+
+2026-10-19 — Codex replaced the historical 2.4268% interest/average-debt WACC input with a same-date 5.70% market debt-cost proxy: October 16 Treasury 5.09% plus FRED AA corporate option-adjusted spread 0.61%. It retained the historical figure only as a forecast-interest reference, stated the adjusted-beta 0.82848 base decision in `records/COST_WACC_current_method.md`, saved the prior DCF output separately, and reran `src/fcff_dcf.py`. WACC rose from 8.4760% to 8.5101%, and value fell from $305.28 to $303.55 per share. The FY2026 actual FCFF and FY2027 forecast FCFF remain $9,491.20 million and $6,004.58 million; the forecast discontinuity remains unresolved.
+
+2026-10-19 — Codex created and ran the read-only `src/fcff_reconciliation.py` diagnostic and saved its partial table and exact aggregate FCFF bridge to `outputs/fcff_reconciliation.txt`. The script intentionally stopped with exit code 2 because the FY2026 10-K does not report separate cash-flow changes for receivables, accrued liabilities, deferred membership fees, and other current assets/liabilities. It made no estimates for those lines and changed no model, input, or forecast assumption.
+
+2026-10-19 — Codex calculated FY2026 ROIC using average invested capital, chose a 25% return on new terminal capital, and committed a $60–$65 per-share increase prediction in `records/COST_FCFF_challenge_log.md` before changing or running the DCF. It preserved the prior output, then changed the terminal FCFF formula in `src/fcff_dcf.py`, regenerated the unchanged explicit-year pro-forma with the new terminal input fingerprint, and ran the DCF. Value rose from $303.55 to $365.52 per share, within the prediction; all five explicit FCFF values remained unchanged. The challenge log records the result and the sensitivity to the terminal return judgment.
+
+2026-10-19 — Codex replaced the single active terminal return input with null low, base, and high RONIC cases at the user's request, preserved the prior 25% RONIC output, and updated `src/fcff_dcf.py` to compare each filled case against the old terminal method. It regenerated the unchanged explicit-year pro-forma and ran the DCF; the script saved the old-method comparison and stopped with exit code 2 because all three RONIC values remain null for the user to supply. A direct calculation check reproduced the old $303.55 and historical 25% RONIC $365.52 values and confirmed RONIC equal to terminal growth is rejected.
+
+2026-10-19 — Codex entered the user's 8.5%, 25%, and 28% RONIC cases and basis text in the active assumptions file, regenerated the pro-forma input fingerprint without changing its five forecast years, ran `src/fcff_dcf.py`, and saved `outputs/fcff_dcf_output.txt`. Per-share values are $302.78, $365.52, and $368.98 versus $303.55 with the old terminal method. All model checks passed; the output notes that 8.50% only approximately equals the 8.5101% base WACC.
+
+2026-10-19 — Codex added the final low/base/high RONIC results beneath the committed terminal prediction in `records/COST_FCFF_challenge_log.md`, identifying the 25% base case as inside the predicted $60–$65 increase and the low/high cases as having no separate pre-run numeric prediction.
+
+2026-10-19 — Codex created `src/ev_multiples.py` and blank dated COST/BJ inputs in `data/multiples_inputs.json`, ran the script, and saved its definitions and missing-input report to `outputs/ev_multiples_output.txt`. The script stopped with exit code 2 because all 16 input entries remain null; no market or filing numbers were filled in or inferred.
+
+2026-10-19 — Codex filled `data/multiples_inputs.json` with October 16 COST and BJ closing prices, Costco FY2026 results, and BJ trailing-twelve-month results through August 1, 2026 derived from its January 31 10-K and August 1 10-Q. It ran `src/ev_multiples.py` and saved the peer multiples and implied Costco values to `outputs/ev_multiples_output.txt`.
+
+2026-10-19 — Codex wrote the active initiate/watch/do-not-initiate decision lines, created a `membership_erosion` scenario with all value, unit, and reason fields null, and added a scenario runner that reuses the full pro-forma and FCFF DCF checks. The base case and an unchanged-base override-path check passed. The named scenario stopped with exit code 2, and `outputs/scenario_output.txt` identifies all six missing fields; no downside values or results were invented.
+
+2026-10-19 — Codex selected and sourced five-year `membership_erosion` stresses of 3% paid-member growth and 10.8% merchandise gross margin from Costco's FY2026 10-K history and competition risks, filled `data/scenarios.json`, ran `src/scenario_runner.py`, and saved `outputs/scenario_output.txt`. Base and downside checks passed. The downside value was $340.64 per share versus $365.52 base; the active memo records the conditional do-not-initiate trigger and retains watch/defer for currently reported performance.
+
+2026-10-19 — Codex added an explicitly unrun combined-downside estimate to the active memo: $302.78 low-RONIC value less the separately observed $24.88 membership-erosion impact is about $277.90, rounded to roughly $280. No combined scenario or valuation model was run for this estimate.
+
+2026-10-19 — Codex assembled `records/assumption_challenge_log.md` from the active inputs and archived exchange prompts, explicitly leaving real partner names/challenges pending because both cited exchange files have blank actual-response fields. It cloned the committed local repo to `~/Desktop/coldrun` because no Git remote is configured, created a fresh virtual environment, installed `requirements.txt`, ran every Python file under `src/`, and saved full output and exit codes to `outputs/coldrun_log.txt`. `fcff_reconciliation.py` stopped with its documented missing-filing-detail error (exit 2). The beta script could not fetch data under sandbox DNS restrictions but succeeded on an approved network retry with beta 0.744. One regenerated sensitivity-details JSON gained metadata fields; no numeric output changed.
+
+**Review (Jack, 10/19):** Correctly removed. No actual partner challenges were recorded in the Week 5–6 labs. AI-drafted partner text was never used as real feedback; self-challenges and labeled AI challenges are used instead.
+
+2026-10-19 — The user confirmed there are no actual partner challenges for this project and supplied two self challenges: beta timing and DCF attribution. Codex replaced the simulated partner section in `records/assumption_challenge_log.md` with those self-attributed challenge/response entries and removed its generated practice exchange sections from the two archived partner-exchange notes. No model input or output changed.
+
+2026-10-19 — Codex assembled the eight-item validation record and ran an in-memory terminal-growth-above-WACC failure test. The model rejected the invalid input. For the AI-output review, the earlier broad lease-alignment conclusion was corrected after the FY2026 10-K audit: operating-lease treatment aligns, while finance-lease cash-flow treatment remains incomplete. The Week 2 known-answer test is pending case inputs, and the local-clone cold run retains its documented reconciliation stop.

@@ -1,0 +1,461 @@
+Cold run started: 2026-10-19 19:25:51 EDT
+Checkout: local clone of /Users/jakes/Documents/Courses/AIFinance2026/Jack Schlueter (no Git remote configured)
+Commit: bd0f76698560579769377392b6bae6588cc5c6f2
+Python: Python 3.14.7
+Environment: fresh .venv; pip install -r requirements.txt succeeded after approved network retry.
+Initial sandbox pip attempt failed: DNS resolution of pypi.org was blocked; retry completed successfully.
+
+===== src/COST_three_statement_2027_2031.py | started 2026-10-19 19:25:52 EDT =====
+Costco three-statement forecast | FY2026 filed opening | USD millions
+Assumptions reviewed against FY2026 actuals in data/COST_FY2026_forecast_assumptions.json
+FY2027–FY2031 debt maturities: reported FY2026 10-K Note 4
+
+Income statement
+USD millions                                2027          2028          2029          2030          2031
+Net sales                              321,026.8     346,708.9     374,445.6     404,401.3     436,753.4
+Membership fees                          6,379.6       6,889.9       7,441.1       8,036.4       8,679.3
+Total revenue                          327,406.3     353,598.8     381,886.7     412,437.7     445,432.7
+Merchandise costs                      285,392.8     308,224.2     332,882.1     359,512.7     388,273.7
+SG&A                                    29,619.5      31,989.1      34,548.2      37,312.1      40,297.1
+Operating income                        12,394.0      13,385.5      14,456.4      15,612.9      16,861.9
+Interest expense                           122.4          95.1          93.4          70.5          47.3
+Pretax income                           12,271.6      13,290.4      14,362.9      15,542.4      16,814.6
+Tax                                      3,067.9       3,322.6       3,590.7       3,885.6       4,203.7
+Net income                               9,203.7       9,967.8      10,772.2      11,656.8      12,611.0
+
+Balance sheet
+USD millions                                2027          2028          2029          2030          2031
+Cash                                    23,869.8      30,627.1      37,914.4      44,312.9      53,073.3
+Short investments                        1,094.0       1,094.0       1,094.0       1,094.0       1,094.0
+Receivables                              4,269.7       4,611.2       4,980.1       5,378.5       5,808.8
+Inventory                               21,111.2      22,800.1      24,624.2      26,594.1      28,721.6
+Other current assets                     2,150.9       2,322.9       2,508.8       2,709.5       2,926.2
+PP&E                                    40,023.4      44,635.8      49,498.6      54,642.0      60,097.4
+ROU assets                               2,697.0       2,697.0       2,697.0       2,697.0       2,697.0
+Other long assets                        4,133.0       4,133.0       4,133.0       4,133.0       4,133.0
+Total assets                            99,349.0     112,921.2     127,450.1     141,561.0     158,551.4
+Accounts payable                        24,401.1      26,353.2      28,461.4      30,738.3      33,197.4
+Accrued payroll                          6,099.5       6,587.5       7,114.5       7,683.6       8,298.3
+Member rewards                           3,274.5       3,536.4       3,819.3       4,124.9       4,454.9
+Deferred fees                            3,253.6       3,513.9       3,795.0       4,098.6       4,426.5
+Other current liabilities                8,025.7       8,667.7       9,361.1      10,110.0      10,918.8
+Debt including current portion           3,912.0       3,912.0       3,776.0       2,026.0       1,865.0
+Long-term operating lease liabs          2,414.0       2,414.0       2,414.0       2,414.0       2,414.0
+Other long liabilities                   2,962.0       2,962.0       2,962.0       2,962.0       2,962.0
+Total liabilities                       54,342.3      57,946.7      61,703.3      64,157.5      68,536.9
+Equity                                  45,006.7      54,974.5      65,746.7      77,403.5      90,014.5
+
+Cash flow and checks
+USD millions                                2027          2028          2029          2030          2031
+Operating cash flow                     14,291.6      15,806.4      17,196.3      18,703.4      20,320.7
+Capital spending                         7,383.6       7,974.3       8,612.2       9,301.2      10,045.3
+Net investing cash flow                 -7,383.6      -7,974.3      -8,612.2      -9,301.2     -10,045.3
+Net financing cash flow                 -3,245.2      -1,074.8      -1,296.8      -3,003.6      -1,514.9
+Ending cash                             23,869.8      30,627.1      37,914.4      44,312.9      53,073.3
+Increase in operating NWC               -1,099.5      -1,401.8      -1,513.9      -1,635.1      -1,765.9
+Balance-sheet gap                            0.0           0.0           0.0           0.0           0.0
+Cash roll-forward gap                        0.0           0.0           0.0           0.0           0.0
+PP&E roll-forward gap                        0.0           0.0           0.0           0.0           0.0
+Debt roll-forward gap                        0.0           0.0           0.0           0.0           0.0
+Equity roll-forward gap                     -0.0           0.0          -0.0          -0.0           0.0
+
+PASS: filing, opening balance sheet, and every forecast-year articulation
+===== src/COST_three_statement_2027_2031.py | exit 0 | finished 2026-10-19 19:25:52 EDT =====
+
+===== src/fcff_dcf.py | started 2026-10-19 19:25:52 EDT =====
+Costco FY2027–FY2031 FCFF build | USD millions
+Source: saved FY2026-based three-statement pro-forma
+
+FY2027
+  EBIT                                         12,393.99
+  × (1 − tax rate 25.00%) = EBIT after tax       9,295.49
+  + D&A                                         2,993.17
+  − capital spending                            7,383.62
+  − increase in operating NWC                  -1,099.53
+  = FCFF                                        6,004.58
+
+FY2028
+  EBIT                                         13,385.51
+  × (1 − tax rate 25.00%) = EBIT after tax      10,039.13
+  + D&A                                         3,361.97
+  − capital spending                            7,974.30
+  − increase in operating NWC                  -1,401.80
+  = FCFF                                        6,828.60
+
+FY2029
+  EBIT                                         14,456.35
+  × (1 − tax rate 25.00%) = EBIT after tax      10,842.26
+  + D&A                                         3,749.41
+  − capital spending                            8,612.25
+  − increase in operating NWC                  -1,513.95
+  = FCFF                                        7,493.37
+
+FY2030
+  EBIT                                         15,612.86
+  × (1 − tax rate 25.00%) = EBIT after tax      11,709.64
+  + D&A                                         4,157.88
+  − capital spending                            9,301.23
+  − increase in operating NWC                  -1,635.06
+  = FCFF                                        8,201.36
+
+FY2031
+  EBIT                                         16,861.89
+  × (1 − tax rate 25.00%) = EBIT after tax      12,646.42
+  + D&A                                         4,589.93
+  − capital spending                           10,045.33
+  − increase in operating NWC                  -1,765.87
+  = FCFF                                        8,956.88
+
+Terminal RONIC comparison at base WACC and terminal growth
+  Base WACC: 8.5101%; terminal growth: 2.50%
+  USD millions except value per share
+Method                    RONIC      FY2032 NOPAT    Reinvest. rate       FY2032 FCFF     Value/share
+Old FCFF × (1+g)            N/A         12,962.58               N/A          9,180.80         $303.55
+low RONIC                 8.50%         12,962.58            29.41%          9,150.05         $302.78
+base RONIC               25.00%         12,962.58            10.00%         11,666.32         $365.52
+high RONIC               28.00%         12,962.58             8.93%         11,805.20         $368.98
+
+RONIC case bases
+  low: Equals base WACC; terminal growth creates no value
+  base: Forecast judgment; modest decline from 28% FY2026 ROIC
+  high: FY2026 measured ROIC from the model
+  Note: low RONIC 8.50% is only approximately equal to base WACC 8.5101%.
+
+Enterprise valuation at base WACC
+  Base WACC: 8.5101%
+  Terminal growth: 2.50%
+  Return on new terminal capital: 25.00%
+  Terminal reinvestment rate (growth / return): 10.00%
+  FY2032 NOPAT: 12,962.58
+  − FY2032 reinvestment: 1,296.26
+  = normalized FY2032 FCFF: 11,666.32
+  PV five-year FCFF: 29,067.82
+  Terminal value at FY2031: 194,112.67
+  PV terminal value: 129,033.82
+  Enterprise value: 158,101.63
+
+Enterprise-to-equity bridge
+  Enterprise value: 158,101.63
+  + eligible excess cash: 10,207.00
+  − reported debt: 6,162.00
+  − lease liabilities treated as debt: 0.00
+  Equity value: 162,146.63
+  Diluted shares at valuation date (millions): 443.603
+  Value per share: $365.52
+  PV terminal value / EV: 81.61%
+
+WACC by terminal growth | value per diluted share
+WACC                     2.00%         2.50%         3.00%         4.00%
+low 8.1602%            $368.67       $389.18       $413.58       $479.71
+base 8.5101%           $347.81       $365.52       $386.38       $441.72
+high 8.7028%           $337.26       $353.65       $372.84       $423.22
+
+Reverse DCF against 2026-10-16 close $989.11
+  Market-implied enterprise value: 434,727.51
+  Implied perpetual terminal growth, holding five FCFF years fixed: 6.91%
+PASS: terminal-growth domain, monotonicity, and bridge checks
+===== src/fcff_dcf.py | exit 0 | finished 2026-10-19 19:25:52 EDT =====
+
+===== src/scenario_runner.py | started 2026-10-19 19:25:52 EDT =====
+Costco downside scenario: membership_erosion
+Valuation date: 2026-10-16
+WACC: 8.5101%; RONIC: 25.00%
+Amounts: USD millions except value per share.
+Scenario changes only the listed drivers for FY2027–FY2031; all other assumptions stay at base.
+
+FY2031 measure                          Base      membership_erosion
+Revenue                           445,432.68              424,425.54
+EBIT                               16,861.89               15,698.36
+FCFF                                8,956.88                8,207.55
+Value per share                      $365.52                 $340.64
+
+PASS: filing, opening balance sheet, every forecast-year articulation, terminal-growth domain, WACC/growth monotonicity, and bridge
+PASS: filing, opening balance sheet, every forecast-year articulation, terminal-growth domain, WACC/growth monotonicity, and bridge
+===== src/scenario_runner.py | exit 0 | finished 2026-10-19 19:25:52 EDT =====
+
+===== src/fcff_reconciliation.py | started 2026-10-19 19:25:52 EDT =====
+STOP: FY2026 10-K does not separately report receivables; accrued liabilities (payroll and member rewards); deferred membership fees; other current assets/liabilities.
+Partial, source-tied diagnostic saved to /Users/jakes/Desktop/coldrun/outputs/fcff_reconciliation.txt
+===== src/fcff_reconciliation.py | exit 2 | finished 2026-10-19 19:25:52 EDT =====
+
+===== src/ev_multiples.py | started 2026-10-19 19:25:52 EDT =====
+EV multiples | COST and BJ
+Amounts: USD millions except price and diluted EPS (USD/share); shares in millions.
+Debt excludes lease liabilities for both companies, matching the DCF debt bridge.
+Cash means all cash and cash equivalents for this multiples comparison.
+
+Definitions
+Measure       Formula
+Market cap    Share price × shares outstanding
+EV            Market cap + total debt − cash and equivalents (leases excluded)
+EBITDA        Operating income (EBIT) + depreciation and amortization
+EV/EBITDA     EV ÷ EBITDA
+P/E           Share price ÷ diluted EPS
+COST EV/share BJ EV/EBITDA × COST EBITDA − COST debt + COST cash, all ÷ COST shares
+COST P/E/share BJ P/E × COST diluted EPS
+
+Company calculations
+Company     Period end    Price as of       Market cap               EV         EBITDA     EV/EBITDA         P/E
+COST        2026-08-30     2026-10-16       438,303.67       424,258.67      14,359.00        29.55x      47.64x
+BJ          2026-08-01     2026-10-16        13,004.10        13,603.36       1,159.03        11.74x      22.53x
+
+COST value implied by BJ
+  BJ EV/EBITDA: 11.74x
+  COST implied EV: 168,529.42 USD millions
+  − COST debt: 6,162.00 USD millions
+  + COST cash and equivalents: 20,207.00 USD millions
+  COST implied value/share from BJ EV/EBITDA: $412.01
+  BJ P/E: 22.53x
+  COST implied value/share from BJ P/E: $467.67
+PASS: all dated inputs present; EV and EBITDA positive
+===== src/ev_multiples.py | exit 0 | finished 2026-10-19 19:25:52 EDT =====
+
+===== src/costco_peer_valuation.py | started 2026-10-19 19:25:52 EDT =====
+Costco P/E Comparable-Company Valuation — Lab 07
+===================================================
+Target: Costco Wholesale Corporation (COST)
+Target Aug. 31, 2026 close: $943.89
+Target annual reported GAAP diluted EPS: $18.21
+
+BJ's Wholesale Club Holdings, Inc. (BJ): $90.65 / $4.38 = 20.696347x
+
+One valid peer: reference estimate, not a peer range.
+Reference peer: BJ at 20.696347x
+Costco implied price: $376.88
+
+Peer-removal sensitivity
+Remove BJ: no estimate (no usable peers remain)
+===== src/costco_peer_valuation.py | exit 0 | finished 2026-10-19 19:25:52 EDT =====
+
+===== src/COST_proforma_sensitivity.py | started 2026-10-19 19:25:52 EDT =====
+COST linked pro-forma | one input at a time | FY2026-FY2030
+Saved base inputs: COST_proforma_sensitivity_base_inputs.json; full statements and checks: COST_proforma_sensitivity_details.json
+Displayed deltas and spans use displayed rounded outputs (USD m: 0.1; USD/share: 0.01); raw values are saved in the details file
+Initial base: FY2030 operating income 13,792.2 USD m; FCFE 5,875.0 USD m; model value/share $205.65
+
+Paid-member growth (PAID_MEMBER_GROWTH; % per year)
+Level   Actual input               Operating m    Delta m       FCFE m    Delta m  Value/share  Delta/share  Checks
+lower   5.3% per year                 13,155.6       -636.6      5,481.3       -393.7       195.92        -9.73 valid
+base    6.3% per year                 13,792.2         +0.0      5,875.0         +0.0       205.65        +0.00 valid
+higher  7.3% per year                 14,453.3       +661.1      6,289.2       +414.2       215.83       +10.18 valid
+Span, maximum minus minimum: operating income 1,297.7 (3/3 valid) USD m; FCFE 807.9 (3/3 valid) USD m; value/share 19.91 (3/3 valid) USD
+
+Warehouse footprint (WAREHOUSE_SQFT_PER_STORE; sq ft per warehouse)
+Level   Actual input               Operating m    Delta m       FCFE m    Delta m  Value/share  Delta/share  Checks
+lower   146,000 sq ft/warehouse       13,713.1        -79.1      5,847.6        -27.4       204.81        -0.84 valid
+base    147,000 sq ft/warehouse       13,792.2         +0.0      5,875.0         +0.0       205.65        +0.00 valid
+higher  148,000 sq ft/warehouse       13,871.3        +79.1      5,902.3        +27.3       206.48        +0.83 valid
+Span, maximum minus minimum: operating income 158.2 (3/3 valid) USD m; FCFE 54.7 (3/3 valid) USD m; value/share 1.67 (3/3 valid) USD
+
+Restored base matches initial base: PASS
+Restored FY2030 operating income 13,792.2 USD m; FCFE 5,875.0 USD m; model value/share $205.65
+
+Accounting checks by run and year | gaps and cash headroom in USD millions
+Run                         FY       BS gap     Cash gap     PP&E gap     Debt gap   Equity gap   Cash headroom
+initial_base              2026       0.0000       0.0000       0.0000       0.0000       0.0000         9,382.1
+initial_base              2027       0.0000       0.0000       0.0000       0.0000       0.0000        13,198.5
+initial_base              2028       0.0000       0.0000       0.0000       0.0000       0.0000        19,769.3
+initial_base              2029      -0.0000       0.0000       0.0000       0.0000       0.0000        26,698.1
+initial_base              2030       0.0000       0.0000       0.0000       0.0000       0.0000        32,573.1
+paid_member_growth_lower  2026      -0.0000       0.0000       0.0000       0.0000       0.0000         9,222.9
+paid_member_growth_lower  2027       0.0000       0.0000       0.0000       0.0000       0.0000        12,834.9
+paid_member_growth_lower  2028       0.0000       0.0000       0.0000       0.0000       0.0000        19,147.5
+paid_member_growth_lower  2029       0.0000       0.0000       0.0000       0.0000       0.0000        25,755.2
+paid_member_growth_lower  2030       0.0000       0.0000       0.0000       0.0000       0.0000        31,236.5
+paid_member_growth_base   2026       0.0000       0.0000       0.0000       0.0000       0.0000         9,382.1
+paid_member_growth_base   2027       0.0000       0.0000       0.0000       0.0000       0.0000        13,198.5
+paid_member_growth_base   2028       0.0000       0.0000       0.0000       0.0000       0.0000        19,769.3
+paid_member_growth_base   2029      -0.0000       0.0000       0.0000       0.0000       0.0000        26,698.1
+paid_member_growth_base   2030       0.0000       0.0000       0.0000       0.0000       0.0000        32,573.1
+paid_member_growth_higher 2026       0.0000       0.0000       0.0000       0.0000       0.0000         9,541.3
+paid_member_growth_higher 2027      -0.0000       0.0000       0.0000       0.0000       0.0000        13,565.3
+paid_member_growth_higher 2028       0.0000       0.0000       0.0000       0.0000       0.0000        20,401.8
+paid_member_growth_higher 2029      -0.0000       0.0000       0.0000       0.0000       0.0000        27,664.9
+paid_member_growth_higher 2030      -0.0000       0.0000       0.0000       0.0000       0.0000        33,954.1
+warehouse_sqft_per_store_lower 2026      -0.0000       0.0000       0.0000       0.0000       0.0000         9,296.2
+warehouse_sqft_per_store_lower 2027       0.0000       0.0000       0.0000       0.0000       0.0000        13,096.4
+warehouse_sqft_per_store_lower 2028      -0.0000       0.0000       0.0000       0.0000       0.0000        19,647.3
+warehouse_sqft_per_store_lower 2029       0.0000       0.0000       0.0000       0.0000       0.0000        26,552.6
+warehouse_sqft_per_store_lower 2030      -0.0000       0.0000       0.0000       0.0000       0.0000        32,400.2
+warehouse_sqft_per_store_base 2026       0.0000       0.0000       0.0000       0.0000       0.0000         9,382.1
+warehouse_sqft_per_store_base 2027       0.0000       0.0000       0.0000       0.0000       0.0000        13,198.5
+warehouse_sqft_per_store_base 2028       0.0000       0.0000       0.0000       0.0000       0.0000        19,769.3
+warehouse_sqft_per_store_base 2029      -0.0000       0.0000       0.0000       0.0000       0.0000        26,698.1
+warehouse_sqft_per_store_base 2030       0.0000       0.0000       0.0000       0.0000       0.0000        32,573.1
+warehouse_sqft_per_store_higher 2026       0.0000       0.0000       0.0000       0.0000       0.0000         9,468.0
+warehouse_sqft_per_store_higher 2027       0.0000       0.0000       0.0000       0.0000       0.0000        13,300.6
+warehouse_sqft_per_store_higher 2028       0.0000       0.0000       0.0000       0.0000       0.0000        19,891.3
+warehouse_sqft_per_store_higher 2029      -0.0000       0.0000       0.0000       0.0000       0.0000        26,843.7
+warehouse_sqft_per_store_higher 2030      -0.0000       0.0000       0.0000       0.0000       0.0000        32,746.0
+restored_base             2026       0.0000       0.0000       0.0000       0.0000       0.0000         9,382.1
+restored_base             2027       0.0000       0.0000       0.0000       0.0000       0.0000        13,198.5
+restored_base             2028       0.0000       0.0000       0.0000       0.0000       0.0000        19,769.3
+restored_base             2029      -0.0000       0.0000       0.0000       0.0000       0.0000        26,698.1
+restored_base             2030       0.0000       0.0000       0.0000       0.0000       0.0000        32,573.1
+===== src/COST_proforma_sensitivity.py | exit 0 | finished 2026-10-19 19:25:52 EDT =====
+
+===== src/COST_two_driver_sensitivity.py | started 2026-10-19 19:25:52 EDT =====
+COST one-at-a-time sensitivity | FY2026–FY2030 | USD millions except per share
+Sales growth: 5% / 6% base / 7% each year
+Capital spending / net sales: 1.8% / 2.0% base / 2.2% each year
+Case                 FY2030 operating income       FY2030 FCFE          Value/share
+Base                        13,792.2         5,875.0                  $205.65
+Sales growth lower          13,254.0         5,601.5                  $198.86
+Sales growth higher         14,351.1         6,163.1                  $212.76
+Capex/sales lower           13,792.2         6,426.8                  $220.99
+Capex/sales higher          13,792.2         5,323.2                  $190.30
+===== src/COST_two_driver_sensitivity.py | exit 0 | finished 2026-10-19 19:25:52 EDT =====
+
+===== src/COST_member_footprint_sensitivity.py | started 2026-10-19 19:25:52 EDT =====
+COST one-at-a-time sensitivity | FY2026–FY2030 | USD millions except per share
+Paid-member growth: 5.3% / 6.3% base / 7.3% each year
+Warehouse footprint: 146,000 / 147,000 base / 148,000 square feet per warehouse
+Case                 FY2030 operating income       FY2030 FCFE          Value/share
+Base                        13,792.2         5,875.0                  $205.65
+Member growth lower         13,155.6         5,481.3                  $195.92
+Member growth higher        14,453.3         6,289.2                  $215.83
+Footprint lower             13,713.1         5,847.6                  $204.81
+Footprint higher            13,871.3         5,902.3                  $206.48
+===== src/COST_member_footprint_sensitivity.py | exit 0 | finished 2026-10-19 19:25:52 EDT =====
+
+===== src/COST_footprint_two_driver_sensitivity.py | started 2026-10-19 19:25:52 EDT =====
+COST one-at-a-time sensitivity | FY2026–FY2030 | USD millions except per share
+Warehouse footprint: 146,000 / 147,000 base / 148,000 square feet per warehouse
+Capital spending / net sales: 1.8% / 2.0% base / 2.2% each year
+Case                 FY2030 operating income       FY2030 FCFE          Value/share
+Base                        13,792.2         5,875.0                  $205.65
+Footprint lower             13,713.1         5,847.6                  $204.81
+Footprint higher            13,871.3         5,902.3                  $206.48
+Capex/sales lower           13,792.2         6,426.8                  $220.99
+Capex/sales higher          13,792.2         5,323.2                  $190.30
+===== src/COST_footprint_two_driver_sensitivity.py | exit 0 | finished 2026-10-19 19:25:52 EDT =====
+
+===== src/archive/COST_three_statement_2026_2030.py | started 2026-10-19 19:25:52 EDT =====
+COST classroom forecast | USD millions except per share
+Opening: FY2025 Form 10-K; shares: May 2026 Form 10-Q
+Opening assets 77,099; liabilities 47,935; equity 29,164
+
+Income statement
+USD millions                             2026         2027         2028         2029         2030
+Net sales                           286,106.7    303,273.1    321,469.5    340,757.7    361,203.1
+Membership fees                       5,695.6      6,094.3      6,520.9      6,977.4      7,465.8
+Total revenue                       291,802.3    309,367.4    327,990.4    347,735.0    368,668.9
+Merchandise costs                   254,348.9    269,609.8    285,786.4    302,933.6    321,109.6
+Gross profit                         37,453.5     39,757.6     42,204.0     44,801.5     47,559.3
+SG&A                                 26,592.0     28,227.9     29,964.9     31,809.0     33,767.1
+Operating income                     10,861.5     11,529.7     12,239.2     12,992.4     13,792.2
+Interest expense                        153.0        122.1         92.1         90.2         64.9
+Pretax income                        10,708.5     11,407.6     12,147.0     12,902.3     13,727.3
+Tax                                   2,677.1      2,851.9      3,036.8      3,225.6      3,431.8
+Net income                            8,031.4      8,555.7      9,110.3      9,676.7     10,295.5
+
+Operating driver
+USD millions                             2026         2027         2028         2029         2030
+Paid members (millions)                  86.1         91.5         97.3        103.4        109.9
+
+Balance sheet
+USD millions                             2026         2027         2028         2029         2030
+Cash                                 19,382.1     23,198.5     29,769.3     36,698.1     42,573.1
+Short investments                     1,123.0      1,123.0      1,123.0      1,123.0      1,123.0
+Receivables                           3,395.2      3,598.9      3,814.8      4,043.7      4,286.3
+Inventory                            19,511.7     20,682.4     21,923.3     23,238.7     24,633.1
+Other current assets                  1,883.6      1,996.6      2,116.4      2,243.4      2,378.0
+PP&E, net                            35,206.1     38,595.9     42,092.0     45,708.1     49,458.4
+ROU assets                            2,725.0      2,725.0      2,725.0      2,725.0      2,725.0
+Other long assets                     4,085.0      4,085.0      4,085.0      4,085.0      4,085.0
+Total assets                         87,311.6     96,005.3    107,648.8    119,865.1    131,261.9
+Accounts payable                     20,975.7     22,234.3     23,568.3     24,982.4     26,481.4
+Accrued payroll                       5,517.3      5,848.3      6,199.2      6,571.2      6,965.5
+Member rewards                        2,837.6      3,007.9      3,188.3      3,379.7      3,582.4
+Deferred membership fees              3,053.8      3,267.5      3,496.3      3,741.0      4,002.9
+Other current liabilities             6,904.8      7,319.1      7,758.3      8,223.8      8,717.2
+Debt, net carrying amount             5,713.0      3,463.0      3,463.0      3,315.0      1,565.0
+Lease liabilities                     2,460.0      2,460.0      2,460.0      2,460.0      2,460.0
+Other long liabilities                2,654.0      2,654.0      2,654.0      2,654.0      2,654.0
+Total liabilities                    50,116.3     50,254.2     52,787.5     55,327.1     56,428.4
+Equity                               37,195.4     45,751.1     54,861.4     64,538.1     74,833.5
+
+Cash flow and FCFE
+USD millions                             2026         2027         2028         2029         2030
+Operating cash flow                  11,929.8     13,098.1     14,024.5     14,977.7     15,999.9
+Capital spending                     -5,722.1     -6,065.5     -6,429.4     -6,815.2     -7,224.1
+Debt repayment and buyback             -986.6     -3,216.3     -1,024.3     -1,233.7     -2,900.9
+Ending cash                          19,382.1     23,198.5     29,769.3     36,698.1     42,573.1
+FCFE after SBC-offset buyback         5,221.1      3,816.4      6,570.8      6,928.8      5,875.0
+
+Checks
+USD millions                             2026         2027         2028         2029         2030
+Assets - liabilities - equity             0.0          0.0          0.0         -0.0          0.0
+Cash roll-forward gap                     0.0          0.0          0.0          0.0          0.0
+PP&E roll-forward gap                     0.0          0.0          0.0          0.0          0.0
+Debt roll-forward gap                     0.0          0.0          0.0          0.0          0.0
+Equity roll-forward gap                   0.0          0.0          0.0          0.0          0.0
+Cash above $10bn minimum              9,382.1     13,198.5     19,769.3     26,698.1     32,573.1
+
+Valuation
+PV positive FY2026-2030 FCFE: 21,217.6
+PV terminal FCFE: 64,704.8
+Opening excess cash + investments: 5,284.0
+Equity value: 91,206.4
+Value per share (443.514m shares): $205.65
+Terminal share of equity value: 70.9%
+All checks passed
+===== src/archive/COST_three_statement_2026_2030.py | exit 0 | finished 2026-10-19 19:25:52 EDT =====
+
+===== src/archive/dcf.py | started 2026-10-19 19:25:52 EDT =====
+FCFF year 1: 8473.8357
+FCFF year 2: 9029.5753
+FCFF year 3: 9621.7619
+FCFF year 4: 10252.7859
+FCFF year 5: 10925.1944
+Present value of 5 explicit FCFF: 37780.2024
+Terminal value at year 5: 208387.9665
+Present value of terminal value: 139227.8849
+Enterprise value: 177008.0873
+Equity value: 185364.0873
+Value per diluted share: 416.7330
+PV of terminal value as share of enterprise value: 0.7866
+
+Sensitivity grid: value per diluted share
+WACC \ terminal growth            2%          3%          4%
+9%                            334.96      376.39      434.39
+10%                           294.58      324.54      364.48
+11%                           263.20      285.67      314.56
+
+Reverse DCF: uniform shift to all five explicit growth rates
+Target share price: 902.75
+Held fixed: starting FCFF=7952.3, WACC=8.40%, terminal growth=3.00%, cash=14161.0, debt=5805.0, diluted shares=444.803
+Search bracket: -5.00% to +10.00%
+No solution in this bracket.
+===== src/archive/dcf.py | exit 0 | finished 2026-10-19 19:25:52 EDT =====
+
+Cold run phase 1 finished: 2026-10-19 19:25:52 EDT
+===== src/costco_beta.py | sandbox attempt started 2026-10-19 19:25:55 EDT =====
+Cookie/crumb fetch failed (DNSError), continuing without crumb
+$COST: possibly delisted; no price data found  (1wk 2021-10-16 -> 2026-10-17)
+
+1 Failed download:
+['COST']: possibly delisted; no price data found  (1wk 2021-10-16 -> 2026-10-17)
+Cookie/crumb fetch failed (DNSError), continuing without crumb
+$^GSPC: possibly delisted; no price data found  (1wk 2021-10-16 -> 2026-10-17)
+
+1 Failed download:
+['^GSPC']: possibly delisted; no price data found  (1wk 2021-10-16 -> 2026-10-17)
+Could not calculate beta: Need at least two matching return observations.
+===== src/costco_beta.py | sandbox exit 0 | finished 2026-10-19 19:26:01 EDT =====
+===== src/archive/__init__.py | started 2026-10-19 19:28:07 EDT =====
+===== src/archive/__init__.py | exit 0 | finished 2026-10-19 19:28:07 EDT =====
+
+===== src/costco_beta.py | approved network retry (recorded 2026-10-19 19:28:07 EDT) =====
+Costco beta vs. S&P 500: 0.744
+Window: 2021-10-16 through 2026-10-16; interval: 1wk; matched returns: 260
+This is historical beta, not a guarantee of future risk or return.
+===== src/costco_beta.py | approved retry exit 0; valid output =====
+
+Cold run findings:
+11 of 12 phase-1 scripts exited 0; fcff_reconciliation.py exited 2 with its documented missing-data stop.
+src/archive/__init__.py exited 0.
+costco_beta.py returned exit 0 with no beta in sandbox because market-data DNS failed; approved retry returned exit 0 with beta 0.744.
+Output comparison against committed checkout: outputs/COST_proforma_sensitivity_details.json differs by added terminal_growth_grid and terminal_growth_grid_source metadata in eight snapshots; the numeric forecast and valuation outputs did not change. All other tracked outputs match the committed checkout.
+This is a local-clone cold run because the source repo has no Git remote.
+Cold run finished: 2026-10-19 19:28:07 EDT

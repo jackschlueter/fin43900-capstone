@@ -1,0 +1,14 @@
+{
+  "membership_erosion": {
+    "PAID_MEMBER_GROWTH": {
+      "value": 0.03,
+      "unit": "decimal rate",
+      "reason": "Sustained member growth slowing to 3.0% is below FY2026's 3.83% (84.1M vs 81.0M) and FY2025's 6.30% (81.0M vs 76.2M). Tests competitive pressure on signups and renewal; FY2026 10-K Item 1 Membership and Item 1A Competition: https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    "MERCHANDISE_GROSS_MARGIN": {
+      "value": 0.108,
+      "unit": "decimal rate",
+      "reason": "Merchandise gross margin at 10.8% is 30 basis points below the 11.1% base and below FY2024's 10.92% reported margin. Tests sustained price investment to defend traffic against warehouse clubs and other retailers; FY2026 10-K Item 7 Gross Margin and Competition: https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    }
+  }
+}

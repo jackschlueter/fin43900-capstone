@@ -1,0 +1,3 @@
+Costco beta vs. S&P 500: 0.744
+Window: 2021-10-16 through 2026-10-16; interval: 1wk; matched returns: 260
+This is historical beta, not a guarantee of future risk or return.
