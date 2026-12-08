@@ -1,0 +1,59 @@
+{
+  "config": {
+    "decision_date": "2026-10-16",
+    "rate_observation_date": "2026-11-02",
+    "vintage": "2026-11-03",
+    "experiment": "rate_2026-11-02",
+    "yield_pct": 4.91,
+    "rate": 0.0491,
+    "vintage_after_decision_date": true
+  },
+  "costco": {
+    "decision_date": "2026-10-16",
+    "vintage": "2026-11-03",
+    "rate_observation_date": "2026-11-02",
+    "rate": 0.0491,
+    "wacc": {
+      "wacc_low_beta": 0.079808031,
+      "wacc_base": 0.083307,
+      "wacc_high_beta": 0.085233752
+    },
+    "value_per_share": {
+      "low": 312.09,
+      "base": 377.29,
+      "high": 380.89
+    },
+    "checks": "PASS"
+  },
+  "meridian": {
+    "decision_date": "2026-10-16",
+    "vintage": "2026-11-03",
+    "rate_observation_date": "2026-11-02",
+    "rate": 0.0491,
+    "training_ten_year_return": 0.043,
+    "base_case": {
+      "weights": [
+        0.0,
+        0.2,
+        0.25,
+        0.55
+      ],
+      "return": 0.0651,
+      "volatility": 0.094417,
+      "loss95": 0.090216,
+      "reserve": 0.2
+    },
+    "signal_stress": {
+      "weights": [
+        0.05,
+        0.4,
+        0.0,
+        0.55
+      ],
+      "return": 0.06539,
+      "volatility": 0.089647,
+      "loss95": 0.08208,
+      "reserve": 0.45
+    }
+  }
+}
