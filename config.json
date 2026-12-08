@@ -1,6 +1,8 @@
 {
   "decision_date": "2026-10-16",
+  "rate_observation_date": "2026-10-16",
+  "experiment": null,
   "series": "DGS10",
   "vintage": "2026-11-03",
-  "note": "Baseline: the 2026-10-16 observation (5.09%) in the saved 2026-11-03 ALFRED vintage, the same file the locked experiment reads. The vintage postdates the decision date; no vintage dated on or before 2026-10-16 is saved. The 2026-10-16 value is 5.09% in both saved vintages, and the data card finds no revisions on their common dates."
+  "note": "Baseline: the 2026-10-16 observation (5.09%) in the saved 2026-11-03 ALFRED vintage, the same file the locked experiment reads. The vintage postdates the decision date; no vintage dated on or before 2026-10-16 is saved. The 2026-10-16 value is 5.09% in both saved vintages, and the data card finds no revisions on their common dates. The locked experiment changes only rate_observation_date to 2026-11-02 and sets experiment to \"rate_2026-11-02\"; config.py refuses any other off-decision-date observation."
 }

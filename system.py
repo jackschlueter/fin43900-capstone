@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-from config import load_rate
+from config import check_rate_dates, load_rate
 
 ROOT = Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT / "project1" / "src"), str(ROOT / "project2")]
@@ -49,7 +49,7 @@ def run_costco(rate_info: dict, out_dir: Path) -> dict:
     wacc = costco_wacc(rate_info["rate"])
     if wacc["valuation_date"] != rate_info["decision_date"]:
         raise ValueError("Costco valuation date differs from the decision date.")
-    wacc.update(risk_free_rate_date=rate_info["observation_date"],
+    wacc.update(risk_free_rate_date=rate_info["rate_observation_date"],
                 risk_free_rate_source=f"DGS10 ALFRED vintage {rate_info['vintage']} via capstone config.json")
     wacc_path, out_path = out_dir / "costco_wacc_inputs.json", out_dir / "costco_fcff_dcf_output.txt"
     wacc_path.write_text(json.dumps(wacc, indent=2) + "\n")
@@ -62,7 +62,7 @@ def run_costco(rate_info: dict, out_dir: Path) -> dict:
     ronic = dict(re.findall(r"^(low|base|high) RONIC .*\$([\d,.]+)$", text, re.M))
     return {
         "decision_date": wacc["valuation_date"], "vintage": rate_info["vintage"],
-        "rate": wacc["risk_free_rate"],
+        "rate_observation_date": wacc["risk_free_rate_date"], "rate": wacc["risk_free_rate"],
         "wacc": {k: wacc[k] for k in BETAS},
         "value_per_share": {k: float(v.replace(",", "")) for k, v in ronic.items()},
         "checks": "PASS" if "PASS:" in text else "FAIL",
@@ -82,7 +82,7 @@ def run_meridian(rate_info: dict) -> dict:
     limit = meridian_model.LOSS_LIMIT
     return {
         "decision_date": rate_info["decision_date"], "vintage": rate_info["vintage"],
-        "rate": rate_info["rate"],
+        "rate_observation_date": rate_info["rate_observation_date"], "rate": rate_info["rate"],
         "training_ten_year_return": float(meridian_model.MEANS[1]),
         "base_case": mix(meridian_model.search(HURDLE, RESERVE, loss_limit=limit)),
         "signal_stress": mix(meridian_model.search(HURDLE, RESERVE, loss_limit=limit,
@@ -91,16 +91,18 @@ def run_meridian(rate_info: dict) -> dict:
 
 
 def check_consistency(result: dict) -> None:
-    """Fail loudly if the components did not use the config's date, vintage and rate."""
+    """Fail loudly if the components did not use the config's dates, vintage and rate."""
     config = result["config"]
+    check_rate_dates(config)
     for name in ("costco", "meridian"):
-        for field in ("decision_date", "vintage", "rate"):
+        for field in ("decision_date", "rate_observation_date", "vintage", "rate"):
             if result[name][field] != config[field]:
                 raise AssertionError(f"{name} used {field}={result[name][field]!r}; "
                                      f"config says {config[field]!r}")
 
 
 def run_system(rate_info: dict, out_dir: Path) -> dict:
+    check_rate_dates(rate_info)  # before either model runs
     out_dir.mkdir(parents=True, exist_ok=True)
     result = {"config": rate_info, "costco": run_costco(rate_info, out_dir),
               "meridian": run_meridian(rate_info)}
@@ -111,7 +113,8 @@ def run_system(rate_info: dict, out_dir: Path) -> dict:
 
 def main():
     rate_info = load_rate()
-    out_dir = ROOT / "records" / f"baseline_{rate_info['decision_date']}"
+    name = rate_info["experiment"] and f"experiment_{rate_info['experiment']}"
+    out_dir = ROOT / "records" / (name or f"baseline_{rate_info['decision_date']}")
     result = run_system(rate_info, out_dir)
     print(json.dumps(result, indent=2))
     print(f"Saved to {out_dir.relative_to(ROOT)}/")

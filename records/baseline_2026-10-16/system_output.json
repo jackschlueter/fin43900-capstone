@@ -1,8 +1,9 @@
 {
   "config": {
     "decision_date": "2026-10-16",
+    "rate_observation_date": "2026-10-16",
     "vintage": "2026-11-03",
-    "observation_date": "2026-10-16",
+    "experiment": null,
     "yield_pct": 5.09,
     "rate": 0.0509,
     "vintage_after_decision_date": true
@@ -10,6 +11,7 @@
   "costco": {
     "decision_date": "2026-10-16",
     "vintage": "2026-11-03",
+    "rate_observation_date": "2026-10-16",
     "rate": 0.0509,
     "wacc": {
       "wacc_low_beta": 0.081601793,
@@ -26,6 +28,7 @@
   "meridian": {
     "decision_date": "2026-10-16",
     "vintage": "2026-11-03",
+    "rate_observation_date": "2026-10-16",
     "rate": 0.0509,
     "training_ten_year_return": 0.043,
     "base_case": {
