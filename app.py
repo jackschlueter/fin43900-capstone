@@ -14,7 +14,7 @@ import pandas as pd
 import streamlit as st
 
 from config import load_rate
-from system import SAVED_AI_RUN, check_consistency, run_reconciliation, run_system
+from system import check_consistency, run_reconciliation, run_system
 
 ROOT = Path(__file__).resolve().parent
 RECORDS = ROOT / "records"
@@ -30,6 +30,10 @@ st.markdown(
     "**Education, not investment advice.** This is an academic project using course-provided and dated public "
     "inputs. Its results are for educational purposes only and should not be relied upon for actual investment "
     "decisions.")
+
+
+def money(value):
+    return "—" if value is None else f"{value:,.2f}"
 
 
 def weights_text(weights):
@@ -142,16 +146,14 @@ with fcff_tab:
     b.metric("FY2027 forecast FCFF ($M)", f"{rec['fy2027_forecast_fcff']:,.2f}")
     c.metric("Gap ($M)", f"{rec['gap']:,.2f}")
 
-    guard_file = sorted((RECORDS / "ai_runs").glob(f"{SAVED_AI_RUN}_attempt*_guard.json"))[-1]
-    guard = read_json(guard_file)
     adjusted = {a["category"]: a for a in rec["adjustments_applied"]}
-    st.markdown(f"**Guard-verified items** (`{guard_file.name}`: guard "
-                f"{'PASSED' if guard['passed'] else 'FAILED'}; model `{guard['model']}`)")
-    st.dataframe(pd.DataFrame([
-        {"Category": i["category"], "Direction": i["direction"], "AI amount ($M)": i["amount_usd_millions"],
-         "Used amount ($M)": adjusted[i["category"]]["adjusted_amount"] if i["category"] in adjusted
-         else i["amount_usd_millions"], "Page": i["page"], "Verbatim quote": i["quote"]}
-        for i in guard["items"]]), hide_index=True)
+    st.markdown("**Verified items — guard re-run: PASSED**")
+    st.caption(f"{rec['guard_rerun']}. Saved guard file, for reference only: `{rec['source_guard_file']}`.")
+    st.table(pd.DataFrame([
+        {"Category": i["category"], "Direction": i["direction"], "AI amount ($M)": money(i["amount_usd_millions"]),
+         "Used amount ($M)": money(adjusted[i["category"]]["adjusted_amount"] if i["category"] in adjusted
+                                   else i["amount_usd_millions"]), "Page": i["page"], "Verbatim quote": i["quote"]}
+        for i in rec["verified_items"]]), hide_index=True)
 
     for adj in rec["adjustments_applied"]:
         st.markdown(f"**Analyst adjustment, {adj['category']} item** ({adj['reviewer']}, {adj['date']}; "
@@ -162,12 +164,12 @@ with fcff_tab:
     after = rec["adjusted"] or {"by_category": rec["by_category"], "explained_net": rec["explained_net"],
                                 "unexplained": rec["unexplained"]}
     categories = sorted(set(rec["by_category"]) | set(after["by_category"]))
-    rows = [{"Category": c, "Net before adjustment ($M)": rec["by_category"].get(c, {}).get("net", 0.0),
-             "Net after adjustment ($M)": after["by_category"].get(c, {}).get("net", 0.0)} for c in categories]
-    rows += [{"Category": "Verified items, net", "Net before adjustment ($M)": rec["explained_net"],
-              "Net after adjustment ($M)": after["explained_net"]},
-             {"Category": "Not accounted for", "Net before adjustment ($M)": rec["unexplained"],
-              "Net after adjustment ($M)": after["unexplained"]}]
+    rows = [{"Category": c, "Net before adjustment ($M)": money(rec["by_category"].get(c, {}).get("net", 0.0)),
+             "Net after adjustment ($M)": money(after["by_category"].get(c, {}).get("net", 0.0))} for c in categories]
+    rows += [{"Category": "Verified items, net", "Net before adjustment ($M)": money(rec["explained_net"]),
+              "Net after adjustment ($M)": money(after["explained_net"])},
+             {"Category": "Not accounted for", "Net before adjustment ($M)": money(rec["unexplained"]),
+              "Net after adjustment ($M)": money(after["unexplained"])}]
     st.markdown("**Totals computed by code**")
     st.dataframe(pd.DataFrame(rows), hide_index=True)
     st.warning(rec["status"].split(" Analyst adjustment")[0] +

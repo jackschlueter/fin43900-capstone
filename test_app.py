@@ -20,6 +20,17 @@ class AppTests(unittest.TestCase):
         self.assertTrue(any("Cross-component check: PASS" in s.value for s in at.success))
         self.assertTrue(any("saved: guard-verified run" in i.value for i in at.info))
         self.assertTrue(any("the gap is not resolved" in w.value for w in at.warning))
+        self.assertTrue(any("guard re-run: PASSED" in m.value for m in at.markdown))
+        items = at.tabs[3].table[0].value  # st.table wraps the full verbatim quotes
+        self.assertIn("Verbatim quote", items.columns)
+        self.assertEqual(list(items["AI amount ($M)"]), ["184.00", "83.00", "2,755.00", "1,153.00"])
+        self.assertEqual(list(items["Used amount ($M)"]), ["184.00", "37.75", "2,755.00", "1,153.00"])
+        totals = at.tabs[3].dataframe[0].value.set_index("Category")
+        self.assertEqual(totals.loc["Not accounted for"].tolist(), ["1,617.62", "1,662.87"])
+        self.assertEqual(totals.loc["Verified items, net"].tolist(), ["1,869.00", "1,823.75"])
+        statements_index = next(i for i, m in enumerate(at.main) if "**AI use.**" in getattr(m, "value", ""))
+        tabs_index = next(i for i, m in enumerate(at.main) if type(m).__name__ == "Tab")
+        self.assertLess(statements_index, tabs_index)  # statements sit above the tabs
 
 
 if __name__ == "__main__":

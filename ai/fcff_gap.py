@@ -297,7 +297,8 @@ def reconcile_saved_run(stamp: str, runs_dir: Path = RUNS) -> dict:
     guard_file = raw_file.name.replace("_raw.txt", "_guard.json")
     (runs_dir / f"{stamp}_reconciliation.json").write_text(json.dumps(
         dict(result, run=stamp, source_guard_file=guard_file), indent=2) + "\n", encoding="utf-8")
-    return dict(result, guard_rerun=f"guard re-run on {raw_file.name} against the current excerpt: PASSED")
+    return dict(result, verified_items=guard_result["items"], source_guard_file=guard_file,
+                guard_rerun=f"guard re-run on {raw_file.name} against the current excerpt: PASSED")
 
 
 # ---------- run ----------
