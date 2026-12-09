@@ -1,0 +1,60 @@
+{
+  "fy2026_actual_fcff": 9491.2,
+  "fy2027_forecast_fcff": 6004.58,
+  "gap": 3486.62,
+  "by_category": {
+    "one_off": {
+      "raises_fy2026": 184.0,
+      "lowers_fy2026": 0.0,
+      "net": 184.0
+    },
+    "tax": {
+      "raises_fy2026": 83.0,
+      "lowers_fy2026": 0.0,
+      "net": 83.0
+    },
+    "working_capital_timing": {
+      "raises_fy2026": 2755.0,
+      "lowers_fy2026": 1153.0,
+      "net": 1602.0
+    }
+  },
+  "explained_net": 1869.0,
+  "unexplained": 1617.62,
+  "status": "OPEN: guard-verified candidate items net to 1,869.00; 1,617.62 of the 3,486.62 gap is not accounted for by them. Candidate amounts may overlap and need analyst review; the gap is not resolved.",
+  "model": "gemma4:26b-a4b",
+  "attempts": 1,
+  "guard_passed": true,
+  "guard_reasons": [],
+  "verified_items": [
+    {
+      "category": "one_off",
+      "direction": "raises_fy2026",
+      "amount_usd_millions": 184,
+      "quote": "During 2026, we began filing for refunds and received $184, made up of $174 in refunds, recorded as a reduction to merchandise costs, and $10 recorded as interest income.",
+      "page": 25
+    },
+    {
+      "category": "tax",
+      "direction": "raises_fy2026",
+      "amount_usd_millions": 83,
+      "quote": "The effective tax rate for 2026 was favorably impacted by net discrete tax benefits of $83 and $72 related to research and development credits and stock compensation.",
+      "page": 28
+    },
+    {
+      "category": "working_capital_timing",
+      "direction": "raises_fy2026",
+      "amount_usd_millions": 2755,
+      "quote": "Accounts payable 2,755 404 1,938",
+      "page": 41
+    },
+    {
+      "category": "working_capital_timing",
+      "direction": "lowers_fy2026",
+      "amount_usd_millions": 1153,
+      "quote": "Merchandise inventories (1,153) 559 (2,068)",
+      "page": 41
+    }
+  ],
+  "run": "20261209T214254Z"
+}

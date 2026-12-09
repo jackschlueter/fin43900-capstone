@@ -1,0 +1,32 @@
+```json
+{"items": [
+  {
+    "category": "one_off",
+    "direction": "raises_fy2026",
+    "amount_usd_millions": 184,
+    "quote": "During 2026, we began filing for refunds and received $184, made up of $174 in refunds, recorded as a reduction to merchandise costs, and $10 recorded as interest income.",
+    "page": 25
+  },
+  {
+    "category": "tax",
+    "direction": "raises_fy2026",
+    "amount_usd_millions": 83,
+    "quote": "The effective tax rate for 2026 was favorably impacted by net discrete tax benefits of $83 and $72 related to research and development credits and stock compensation.",
+    "page": 28
+  },
+  {
+    "category": "working_capital_timing",
+    "direction": "raises_fy2026",
+    "amount_usd_millions": 2755,
+    "quote": "Accounts payable 2,755 404 1,938",
+    "page": 41
+  },
+  {
+    "category": "working_capital_timing",
+    "direction": "lowers_fy2026",
+    "amount_usd_millions": 1153,
+    "quote": "Merchandise inventories (1,153) 559 (2,068)",
+    "page": 41
+  }
+]}
+```
