@@ -14,6 +14,7 @@ import pandas as pd
 import streamlit as st
 
 from config import load_rate
+from failure_demo import SOURCES, run_demo
 from system import check_consistency, run_reconciliation, run_system
 
 ROOT = Path(__file__).resolve().parent
@@ -113,6 +114,19 @@ with link_tab:
         st.success("Cross-component check: PASS. Both components used the config's decision date, "
                    "rate observation date, vintage and rate.")
     st.caption(read_json(ROOT / "config.json")["note"])
+
+    st.markdown("#### Failure demonstration")
+    st.write("The same cross-component check, applied to the rates the two original projects actually used, "
+             "against this system's config. No model is run. The check stops at the first mismatch, so it is run "
+             "again after each failure with only the reported field set to the config value; every reason below "
+             "is the check's own message. Record: `records/cross_component_failure_demo.md`.")
+    demo = run_demo()
+    st.dataframe(pd.DataFrame([
+        {"Original project": name, "Decision date": i["decision_date"], "Rate observed": i["rate_observation_date"],
+         "Vintage": i["vintage"], "Rate": f"{i['rate']:.2%}", "Source": SOURCES[name]}
+        for name, i in demo["inputs"].items()]), hide_index=True)
+    st.error(f"Cross-component check: {demo['verdict']}\n\n" +
+             "\n".join(f"{n}. {r}" for n, r in enumerate(demo["reasons"], 1)))
 
 with experiment_tab:
     st.subheader("Locked experiment: 10-year yield 5.09% (2026-10-16) → 4.91% (2026-11-02)")

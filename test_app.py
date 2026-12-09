@@ -18,6 +18,9 @@ class AppTests(unittest.TestCase):
         self.assertIn("**AI use.**", text)
         self.assertIn("**Education, not investment advice.**", text)
         self.assertTrue(any("Cross-component check: PASS" in s.value for s in at.success))
+        failure = [e.value for e in at.tabs[1].error]
+        self.assertTrue(failure and failure[0].startswith("Cross-component check: FAIL"), failure)
+        self.assertIn("meridian used rate=0.0498; config says 0.0509", failure[0])
         self.assertTrue(any("saved: guard-verified run" in i.value for i in at.info))
         self.assertTrue(any("the gap is not resolved" in w.value for w in at.warning))
         self.assertTrue(any("guard re-run: PASSED" in m.value for m in at.markdown))

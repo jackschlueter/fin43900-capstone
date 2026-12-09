@@ -30,7 +30,8 @@ Command line and tests:
 ```bash
 python system.py              # baseline at the config rate + FCFF reconciliation from the saved AI run
 python system.py --live-ai    # optional: new guarded model call; needs GENAI_API_KEY in the environment or .env
-python -m unittest test_shared_rate.py test_system.py test_ai_guard.py test_app.py
+python -m unittest test_shared_rate.py test_system.py test_ai_guard.py test_app.py test_failure_demo.py
+python failure_demo.py        # cross-component check on the original projects' rates (expected FAIL)
 ```
 
 See [docs/submission-manifest.md](docs/submission-manifest.md) for the AI component and [CLAUDE.md](CLAUDE.md) for the rules the build followed.
