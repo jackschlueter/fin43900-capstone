@@ -1,0 +1,15 @@
+{
+  "adjustments": [
+    {
+      "id": "tax-provision-vs-forecast-rate",
+      "target": {
+        "category": "tax",
+        "expected_ai_amount_usd_millions": 83
+      },
+      "method": "provision_vs_forecast_rate",
+      "reason": "I checked the Provision for Income Taxes section on page 28 of Costco's 10-K and noticed that the AI only included the $83 million tax benefit. Based on the order of the items in the sentence, I interpreted the $83 million as the R&D credit benefit. Note 8 on page 58 confirms that the $72 million stock compensation tax benefit relates to FY2026. This means the AI left out $72 million of the total $155 million in discrete tax benefits.\nI then compared Costco's actual FY2026 tax rate of 24.69% to the 25% rate used in my forecast. Using the same pretax income, I calculated that Costco's actual tax provision was only $37.75 million lower than it would have been at 25%. This implies that other items offset part of the discrete tax benefits. I replaced the AI's $83 million figure with $37.75 million because it represents the actual difference between FY2026's tax provision and what the forecast's 25% rate would imply. However, this difference does not necessarily represent an equivalent cash flow difference.",
+      "reviewer": "Jack Schlueter",
+      "date": "2026-12-09"
+    }
+  ]
+}

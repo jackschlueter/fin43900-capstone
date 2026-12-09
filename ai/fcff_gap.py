@@ -191,30 +191,103 @@ def call_model(messages: list[dict]) -> str | None:
 
 # ---------- arithmetic (code only) ----------
 
-def reconcile(guard_result: dict, figures: dict) -> dict:
-    """Sum verified amounts by category and direction; never declares the gap resolved."""
-    if not guard_result["passed"]:
-        return dict(figures, status="UNRECONCILED: AI evidence rejected by guard; no items verified",
-                    by_category={}, explained_net=0.0, unexplained=figures["gap"])
+ADJUSTMENTS = ROOT / "records" / "analyst_adjustments.json"
+ASSUMPTIONS = ROOT / "project1" / "data" / "COST_FY2026_forecast_assumptions.json"
+
+
+def load_adjustments(path: Path = ADJUSTMENTS) -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8"))["adjustments"] if path.exists() else []
+
+
+def provision_vs_forecast_rate() -> float:
+    """(forecast tax rate x FY2026 pretax income) - FY2026 tax provision, from the saved inputs."""
+    income = json.loads(REPORTED.read_text())["income_statement"]
+    rate = json.loads(ASSUMPTIONS.read_text())["base_assumptions"]["TAX_RATE"]
+    return round(rate * income["income_before_income_taxes"] - income["provision_for_income_taxes"], 2)
+
+
+METHODS = {"provision_vs_forecast_rate": provision_vs_forecast_rate}
+
+
+def apply_adjustments(items: list[dict], adjustments: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Return adjusted copies of the items and a record of each change. Inputs are not modified.
+    Each adjustment must match exactly one item, at its recorded AI amount; each item is adjusted at most once."""
+    adjusted, applied, touched = [dict(i) for i in items], [], set()
+    for adj in adjustments:
+        target = adj["target"]
+        matches = [n for n, i in enumerate(items) if i["category"] == target["category"]]
+        if len(matches) != 1:
+            raise ValueError(f"Adjustment {adj['id']!r}: expected exactly one verified AI item with category "
+                             f"{target['category']!r}, found {len(matches)}")
+        n = matches[0]
+        if items[n]["amount_usd_millions"] != target["expected_ai_amount_usd_millions"]:
+            raise ValueError(f"Adjustment {adj['id']!r}: AI item amount is {items[n]['amount_usd_millions']!r}, "
+                             f"recorded target is {target['expected_ai_amount_usd_millions']!r}")
+        if n in touched:
+            raise ValueError(f"Adjustment {adj['id']!r}: item already adjusted")
+        if adj["method"] not in METHODS:
+            raise ValueError(f"Adjustment {adj['id']!r}: unknown method {adj['method']!r}")
+        touched.add(n)
+        new_amount = METHODS[adj["method"]]()
+        adjusted[n]["amount_usd_millions"] = new_amount
+        applied.append({"id": adj["id"], "category": target["category"], "quote": items[n]["quote"],
+                        "page": items[n]["page"], "original_ai_amount": items[n]["amount_usd_millions"],
+                        "adjusted_amount": new_amount, "method": adj["method"], "reason": adj["reason"],
+                        "reviewer": adj["reviewer"], "date": adj["date"]})
+    return adjusted, applied
+
+
+def totals(items: list[dict], gap: float) -> dict:
     by_category = {}
-    for item in guard_result["items"]:
+    for item in items:
         if item["amount_usd_millions"] is None:
             continue
         sign = 1 if item["direction"] == "raises_fy2026" else -1
         row = by_category.setdefault(item["category"], {"raises_fy2026": 0.0, "lowers_fy2026": 0.0, "net": 0.0})
-        row[item["direction"]] += abs(item["amount_usd_millions"])
-        row["net"] += sign * abs(item["amount_usd_millions"])
+        row[item["direction"]] = round(row[item["direction"]] + abs(item["amount_usd_millions"]), 2)
+        row["net"] = round(row["net"] + sign * abs(item["amount_usd_millions"]), 2)
     explained = round(sum(r["net"] for r in by_category.values()), 2)
-    unexplained = round(figures["gap"] - explained, 2)
-    return dict(figures, by_category=by_category, explained_net=explained, unexplained=unexplained,
-                status=(f"OPEN: guard-verified candidate items net to {explained:,.2f}; "
-                        f"{unexplained:,.2f} of the {figures['gap']:,.2f} gap is not accounted for by them. "
-                        "Candidate amounts may overlap and need analyst review; the gap is not resolved."))
+    return {"by_category": by_category, "explained_net": explained, "unexplained": round(gap - explained, 2)}
+
+
+def reconcile(guard_result: dict, figures: dict, adjustments: list[dict] | None = None) -> dict:
+    """Sum verified amounts by category, before and after recorded analyst adjustments.
+    Never declares the gap resolved."""
+    if not guard_result["passed"]:
+        return dict(figures, status="UNRECONCILED: AI evidence rejected by guard; no items verified",
+                    by_category={}, explained_net=0.0, unexplained=figures["gap"], adjustments_applied=[],
+                    adjustments_note="not applied: no guard-verified items")
+    before = totals(guard_result["items"], figures["gap"])
+    adjusted_items, applied = apply_adjustments(guard_result["items"], adjustments or [])
+    after = totals(adjusted_items, figures["gap"])
+    status = (f"OPEN: guard-verified candidate items net to {before['explained_net']:,.2f}; "
+              f"{before['unexplained']:,.2f} of the {figures['gap']:,.2f} gap is not accounted for by them.")
+    for a in applied:
+        status += (f" Analyst adjustment ({a['reviewer']}, {a['date']}): {a['category']} item "
+                   f"{a['original_ai_amount']:,.2f} -> {a['adjusted_amount']:,.2f} ({a['method']}). "
+                   f"Reason: {a['reason']}")
+    if applied:
+        status += (f" After adjustment: items net to {after['explained_net']:,.2f}; "
+                   f"{after['unexplained']:,.2f} not accounted for.")
+    status += " Candidate amounts may overlap and need analyst review; the gap is not resolved."
+    return dict(figures, **before, adjustments_applied=applied,
+                adjusted={**after, "items": adjusted_items} if applied else None, status=status)
+
+
+def reconcile_saved_run(stamp: str, runs_dir: Path = RUNS) -> dict:
+    """Re-reconcile a saved run from its saved guard result, with current adjustments. No model call;
+    writes a new <stamp>_reconciliation.json and never modifies the saved raw or guard files."""
+    guards = sorted(runs_dir.glob(f"{stamp}_attempt*_guard.json"))
+    guard_result = json.loads(guards[-1].read_text())
+    result = reconcile(guard_result, fcff_figures(), load_adjustments())
+    (runs_dir / f"{stamp}_reconciliation.json").write_text(json.dumps(
+        dict(result, run=stamp, source_guard_file=guards[-1].name), indent=2) + "\n", encoding="utf-8")
+    return result
 
 
 # ---------- run ----------
 
-def run_fcff_gap_review(call=call_model, runs_dir: Path = RUNS) -> dict:
+def run_fcff_gap_review(call=call_model, runs_dir: Path = RUNS, adjustments: list[dict] | None = None) -> dict:
     """Guarded AI review of the FCFF gap. Saves every raw reply and guard result."""
     excerpt = EXCERPT.read_text(encoding="utf-8")
     messages = build_messages(excerpt)
@@ -232,7 +305,8 @@ def run_fcff_gap_review(call=call_model, runs_dir: Path = RUNS) -> dict:
             break
         if raw is None and attempt < MAX_ATTEMPTS and call is call_model:
             time.sleep(NULL_WAIT_SECONDS)
-    summary = dict(reconcile(result, fcff_figures()), model=MODEL, attempts=attempt,
+    adjustments = load_adjustments() if adjustments is None else adjustments
+    summary = dict(reconcile(result, fcff_figures(), adjustments), model=MODEL, attempts=attempt,
                    guard_passed=result["passed"], guard_reasons=result["reasons"],
                    verified_items=result["items"], run=stamp)
     (runs_dir / f"{stamp}_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

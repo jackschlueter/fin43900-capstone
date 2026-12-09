@@ -89,7 +89,7 @@ class RunAndArithmeticTests(unittest.TestCase):
             calls.append(messages)
             return replies[len(calls) - 1]
         with tempfile.TemporaryDirectory() as tmp:
-            summary = run_fcff_gap_review(call=fake, runs_dir=Path(tmp))
+            summary = run_fcff_gap_review(call=fake, runs_dir=Path(tmp), adjustments=[])
             saved = sorted(p.name for p in Path(tmp).iterdir())
         return summary, calls, saved
 
@@ -119,6 +119,80 @@ class RunAndArithmeticTests(unittest.TestCase):
 
     def test_figures_match_the_saved_fcff_record(self):
         self.assertEqual(fcff_gap.fcff_figures(), self.FIGURES)
+
+
+class AnalystAdjustmentTests(unittest.TestCase):
+    """The recorded tax adjustment. No API calls."""
+    FIGURES = {"fy2026_actual_fcff": 9491.2, "fy2027_forecast_fcff": 6004.58, "gap": 3486.62}
+    TAX_ITEM = {"category": "tax", "direction": "raises_fy2026", "amount_usd_millions": 83,
+                "quote": "The effective tax rate for 2026 was favorably impacted by net discrete tax benefits of $83 and $72",
+                "page": 28}
+    RUN = "20261209T214254Z"
+
+    def setUp(self):
+        self.adjustments = fcff_gap.load_adjustments()
+        self.verified = guard(reply(GOOD_ITEM, self.TAX_ITEM), TEXT)
+        self.assertTrue(self.verified["passed"], self.verified["reasons"])
+
+    def test_recorded_adjustment_is_the_tax_entry(self):
+        self.assertEqual(len(self.adjustments), 1)
+        adj = self.adjustments[0]
+        self.assertEqual((adj["target"]["category"], adj["method"], adj["reviewer"]),
+                         ("tax", "provision_vs_forecast_rate", "Jack Schlueter"))
+
+    def test_amount_computed_from_saved_inputs(self):
+        income = json.loads(fcff_gap.REPORTED.read_text())["income_statement"]
+        rate = json.loads(fcff_gap.ASSUMPTIONS.read_text())["base_assumptions"]["TAX_RATE"]
+        expected = round(rate * income["income_before_income_taxes"] - income["provision_for_income_taxes"], 2)
+        self.assertEqual(fcff_gap.provision_vs_forecast_rate(), expected)
+        self.assertEqual(expected, 37.75)
+
+    def test_adjustment_applies_once(self):
+        r = reconcile(self.verified, self.FIGURES, self.adjustments)
+        self.assertEqual(len(r["adjustments_applied"]), 1)
+        a = r["adjustments_applied"][0]
+        self.assertEqual((a["original_ai_amount"], a["adjusted_amount"]), (83, 37.75))
+        self.assertEqual(r["by_category"]["tax"]["net"], 83)              # pre-adjustment kept
+        self.assertEqual(r["adjusted"]["by_category"]["tax"]["net"], 37.75)
+        self.assertEqual(self.verified["items"][1]["amount_usd_millions"], 83)  # input not mutated
+        self.assertEqual(reconcile(self.verified, self.FIGURES, self.adjustments), r)  # repeatable
+        with self.assertRaises(ValueError):                                # a second copy cannot re-apply
+            reconcile(self.verified, self.FIGURES, self.adjustments * 2)
+
+    def test_status_shows_original_adjusted_and_both_totals(self):
+        status = reconcile(self.verified, self.FIGURES, self.adjustments)["status"]
+        for text in ("83.00 -> 37.75", "After adjustment", "not resolved", "2,838.00",
+                     "Reason: " + self.adjustments[0]["reason"]):
+            self.assertIn(text, status)
+
+    def test_missing_target_fails_loudly(self):
+        no_tax = guard(reply(GOOD_ITEM), TEXT)
+        with self.assertRaisesRegex(ValueError, "found 0"):
+            reconcile(no_tax, self.FIGURES, self.adjustments)
+        two_tax = guard(reply(GOOD_ITEM, self.TAX_ITEM, self.TAX_ITEM), TEXT)
+        with self.assertRaisesRegex(ValueError, "found 2"):
+            reconcile(two_tax, self.FIGURES, self.adjustments)
+
+    def test_mismatched_target_fails_loudly(self):
+        other = guard(reply(dict(self.TAX_ITEM, amount_usd_millions=72)), TEXT)
+        with self.assertRaisesRegex(ValueError, "recorded target is 83"):
+            reconcile(other, self.FIGURES, self.adjustments)
+        bad_method = [dict(self.adjustments[0], method="guess")]
+        with self.assertRaisesRegex(ValueError, "unknown method"):
+            reconcile(self.verified, self.FIGURES, bad_method)
+
+    def test_ai_output_files_never_modified(self):
+        import hashlib, shutil
+        originals = sorted(fcff_gap.RUNS.glob(f"{self.RUN}_attempt*"))
+        self.assertTrue(originals)
+        digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+        before = {p.name: digest(p) for p in originals}
+        with tempfile.TemporaryDirectory() as tmp:
+            for p in originals:
+                shutil.copy(p, tmp)
+            fcff_gap.reconcile_saved_run(self.RUN, Path(tmp))
+            self.assertEqual({n: digest(Path(tmp) / n) for n in before}, before)
+        self.assertEqual({p.name: digest(p) for p in originals}, before)
 
 
 if __name__ == "__main__":
