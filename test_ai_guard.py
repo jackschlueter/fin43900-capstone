@@ -195,5 +195,48 @@ class AnalystAdjustmentTests(unittest.TestCase):
         self.assertEqual({p.name: digest(p) for p in originals}, before)
 
 
+class SavedRunGuardRerunTests(unittest.TestCase):
+    """reconcile_saved_run() re-runs guard() on the saved raw output. Temp copies only; no API calls."""
+    RUN = "20261209T214254Z"
+
+    def copy_run(self, tmp):
+        import shutil
+        for p in fcff_gap.RUNS.glob(f"{self.RUN}_*"):
+            shutil.copy(p, tmp)
+        return Path(tmp) / f"{self.RUN}_attempt1_raw.txt"
+
+    def test_untampered_copy_passes_guard_rerun(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.copy_run(tmp)
+            result = fcff_gap.reconcile_saved_run(self.RUN, Path(tmp))
+        self.assertIn("PASSED", result["guard_rerun"])
+        self.assertEqual(result["adjusted"]["unexplained"], 1662.87)
+
+    def test_tampered_raw_output_fails_loudly(self):
+        tampers = {
+            "invented quote": ("we began filing for refunds", "we began filing for rebates"),
+            "invented number": ('"amount_usd_millions": 2755', '"amount_usd_millions": 2855'),
+            "wrong page": ('"page": 41', '"page": 40'),
+            "malformed JSON": ('"items": [', '"items": [[['),
+        }
+        for name, (old, new) in tampers.items():
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                raw = self.copy_run(tmp)
+                text = raw.read_text(encoding="utf-8")
+                self.assertIn(old, text)
+                raw.write_text(text.replace(old, new, 1), encoding="utf-8")
+                with self.assertRaises(fcff_gap.GuardRejected):
+                    fcff_gap.reconcile_saved_run(self.RUN, Path(tmp))
+
+    def test_saved_guard_file_is_not_trusted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = self.copy_run(tmp)
+            raw.write_text(raw.read_text(encoding="utf-8").replace('"page": 41', '"page": 40', 1), encoding="utf-8")
+            guard_file = Path(tmp) / f"{self.RUN}_attempt1_guard.json"
+            self.assertTrue(json.loads(guard_file.read_text())["passed"])  # saved file still says PASSED
+            with self.assertRaises(fcff_gap.GuardRejected):
+                fcff_gap.reconcile_saved_run(self.RUN, Path(tmp))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -274,15 +274,30 @@ def reconcile(guard_result: dict, figures: dict, adjustments: list[dict] | None 
                 adjusted={**after, "items": adjusted_items} if applied else None, status=status)
 
 
+class GuardRejected(Exception):
+    """The saved raw model output no longer passes the guard."""
+
+
 def reconcile_saved_run(stamp: str, runs_dir: Path = RUNS) -> dict:
-    """Re-reconcile a saved run from its saved guard result, with current adjustments. No model call;
-    writes a new <stamp>_reconciliation.json and never modifies the saved raw or guard files."""
-    guards = sorted(runs_dir.glob(f"{stamp}_attempt*_guard.json"))
-    guard_result = json.loads(guards[-1].read_text())
+    """Re-reconcile a saved run with current adjustments. No model call.
+    Re-runs guard() on the saved raw output of the run's last attempt against the current
+    excerpt every time, and raises GuardRejected if it fails; the saved guard file is not trusted.
+    Writes <stamp>_reconciliation.json; never modifies the saved raw, guard or summary files."""
+    raws = sorted(runs_dir.glob(f"{stamp}_attempt*_raw.txt"))
+    if not raws:
+        raise FileNotFoundError(f"No saved raw output for run {stamp} in {runs_dir}")
+    raw_file = raws[-1]
+    raw = raw_file.read_text(encoding="utf-8")
+    excerpt = EXCERPT.read_text(encoding="utf-8")
+    guard_result = guard(None if raw.strip() == "null" else raw, excerpt)
+    if not guard_result["passed"]:
+        raise GuardRejected(f"Guard re-run rejected {raw_file.name} against the current excerpt: "
+                            + "; ".join(guard_result["reasons"]))
     result = reconcile(guard_result, fcff_figures(), load_adjustments())
+    guard_file = raw_file.name.replace("_raw.txt", "_guard.json")
     (runs_dir / f"{stamp}_reconciliation.json").write_text(json.dumps(
-        dict(result, run=stamp, source_guard_file=guards[-1].name), indent=2) + "\n", encoding="utf-8")
-    return result
+        dict(result, run=stamp, source_guard_file=guard_file), indent=2) + "\n", encoding="utf-8")
+    return dict(result, guard_rerun=f"guard re-run on {raw_file.name} against the current excerpt: PASSED")
 
 
 # ---------- run ----------

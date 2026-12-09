@@ -130,7 +130,8 @@ def run_reconciliation(mode: str = "saved") -> dict:
     """FCFF gap reconciliation. 'saved' (default) needs no key; 'live' makes a new guarded model call."""
     if mode == "saved":
         result = fcff_gap.reconcile_saved_run(SAVED_AI_RUN)
-        return dict(result, ai_mode=f"saved: guard-verified run {SAVED_AI_RUN} re-reconciled in code; "
+        return dict(result, ai_mode=f"saved: guard-verified run {SAVED_AI_RUN} re-reconciled in code, with the "
+                                    "guard re-run on its saved raw output and the current excerpt; "
                                     "no API call, no key needed")
     if mode == "live":
         if not ai_key_available():
