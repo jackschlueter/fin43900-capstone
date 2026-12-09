@@ -98,3 +98,12 @@ Each entry records the source date and the exact line, figure, or statement take
   **Date:** May 28, 2026.  
   **Link:** https://fortune.com/2026/05/28/costco-ceo-ron-vachris-artifical-intelligence-not-stealing-jobs-tech-improving-work-retail-giant-success/  
   **Used line(s):** Vachris said technology was intended to elevate employees rather than displace them; he said AI would not make Costco’s merchandise-selection decisions. Secondary coverage of S7.
+
+## Capstone download record (appended 2026-12-09)
+
+- **S18a — Costco FY2026 Form 10-K, downloaded copy of S18**  
+  **Link:** https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm  
+  **Downloaded:** 2026-12-09T21:35:53Z (UTC) from SEC EDGAR with `tools/fetch_sec.py`, using the SEC-required User-Agent read from `SEC_USER_AGENT` (not recorded here).  
+  **Saved as:** `source/cost-20260830.htm`, 1,456,594 bytes, SHA-256 `c1e3cbc377775264cab2e7e379f960ad347ea30d18a0a4385e64914756257923`.  
+  **Converted to:** `COST_2026_10-K.md` (`tools/edgar_html_to_md.py`, one section per printed page) and `COST_2026_10-K_cashflow_excerpt.md` (`tools/build_cashflow_excerpt.py`, verbatim passages).  
+  **Checks:** cover reads "For the fiscal year ended August 30, 2026". All 85 numeric figures in `COST_FY2026_reported_inputs.json` appear as printed (`tools/check_10k_figures.py`). The debt-maturity table cited as printed page 52 is on printed page 53 (Note 4 continues there); the JSON was not changed.
