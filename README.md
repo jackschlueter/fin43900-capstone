@@ -1,24 +1,36 @@
 # Capstone — Costco × Meridian committee system
 
 <!-- Requirement 7 statements. Confirm the wording against the brief before submission. -->
-**AI Use Disclosure:** I used Claude Code to help build and test this system and draft its documentation. I reviewed the outputs, evaluated the financial assumptions, interpreted the results, and take responsibility for the analysis and the committee recommendation.
+**AI use.** I used Claude Code (Claude Opus 5.5) to build and test this system's code and to draft its documentation, and Purdue GenAI Studio (model `gemma4:26b-a4b`) to list 10-K items that could explain the FCFF gap, every item checked by a code guard before use. The analysis, the judgments and the committee decision are mine. Details: [docs/ai-use-log.md](docs/ai-use-log.md).
 
 **Education, not investment advice.** This is an academic project using course-provided and dated public inputs. Its results are for educational purposes only and should not be relied upon for actual investment decisions.
 
-## Status
+## What the system does
 
-Skeleton only. The design choice is still open: a COST position test, or the shared-rate link with an equity-sleeve action. Built so far, and useful either way:
+One 10-year Treasury rate (DGS10, 5.09% on the 2026-10-16 decision date, from a saved ALFRED vintage) feeds both components through `config.json`:
 
-- `shared_rate.py` — one 10-year Treasury rate (DGS10, saved ALFRED vintage) for both halves, refusing any vintage published after the decision date.
-- `app.py` — Streamlit skeleton with the shared rate wired and placeholder tabs.
-
-Project 1 used **5.09%** (DGS10 on 2026-10-16) in Costco's WACC. Project 2's signal used **4.98%** (2026-10-29, 2026-10-31 vintage). They are the same series at different dates; the system must pick one decision date.
+- **Costco (Project 1):** the rate rebuilds the cost of equity and the cost of debt for the low/base/high WACC; Project 1's FCFF DCF runs unchanged.
+- **Meridian (Project 2):** the rate is the 10-year sleeve's return in the Signal stress; the base case keeps its 4.30% training return.
+- A cross-component check fails loudly if the two components used different dates, vintages or rates.
+- **Locked experiment:** 5.09% → 4.91% (2026-11-02), predicted and committed before a single run (`records/locked_changed_input_prediction.md`, `records/experiment_rate_2026-11-02/`).
+- **FCFF reconciliation:** a guarded AI review (`ai/fcff_gap.py`) lists 10-K items that could explain FY2026 actual FCFF exceeding the FY2027 forecast; code verifies every quote, number and page, does all arithmetic, and applies the recorded analyst adjustment (`records/analyst_adjustments.json`). The gap is not resolved.
 
 ## Run
+
+Python 3.12 or later. No API key is needed.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest -v test_shared_rate.py
 python -m streamlit run app.py
 ```
+
+Command line and tests:
+
+```bash
+python system.py              # baseline at the config rate + FCFF reconciliation from the saved AI run
+python system.py --live-ai    # optional: new guarded model call; needs GENAI_API_KEY in the environment or .env
+python -m unittest test_shared_rate.py test_system.py test_ai_guard.py test_app.py
+```
+
+See [docs/submission-manifest.md](docs/submission-manifest.md) for the AI component and [CLAUDE.md](CLAUDE.md) for the rules the build followed.

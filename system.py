@@ -1,6 +1,7 @@
 """Run Costco (project1) and Meridian (project2) from one shared 10-year rate.
 
-    python system.py    # baseline only: the rate in config.json
+    python system.py              # the rate in config.json; saved AI run, no API key needed
+    python system.py --live-ai    # also makes a new guarded model call (needs GENAI_API_KEY)
 
 Costco: the rate enters the cost of equity (rate + beta x ERP) and the pretax
 cost of debt (rate + AA spread) for the low/base/high WACC. Every other WACC
@@ -8,9 +9,13 @@ input, the pro-forma and the DCF logic are Project 1's, unchanged.
 Meridian: the rate is the 10-year sleeve's return in the Signal stress row,
 replacing the DGS10 value Project 2 read itself. The base case keeps the
 4.30% course training return, as Project 2 specifies.
+FCFF reconciliation: by default, the saved guard-verified AI run is
+re-reconciled in code with the recorded analyst adjustments (no API call).
 """
 
+import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -18,15 +23,17 @@ from pathlib import Path
 from config import check_rate_dates, load_rate
 
 ROOT = Path(__file__).resolve().parent
-sys.path[:0] = [str(ROOT / "project1" / "src"), str(ROOT / "project2")]
+sys.path[:0] = [str(ROOT / "project1" / "src"), str(ROOT / "project2"), str(ROOT / "ai")]
 
 import fcff_dcf  # noqa: E402  (project1)
 import lab13_mandate as meridian_model  # noqa: E402  (project2)
+import fcff_gap  # noqa: E402  (AI component)
 
 P1_WACC = ROOT / "project1" / "data" / "wacc_inputs.json"
 HURDLE, RESERVE = .065, .03  # Project 2 verify_project2.py defaults
 BETAS = {"wacc_low_beta": "beta", "wacc_base": "beta_adjusted_reference",
          "wacc_high_beta": "beta_high"}
+SAVED_AI_RUN = "20261209T214254Z"  # guard-verified run the analyst reviewed and adjusted
 
 
 def costco_wacc(rate: float) -> dict:
@@ -111,13 +118,44 @@ def run_system(rate_info: dict, out_dir: Path) -> dict:
     return result
 
 
+def ai_key_available() -> bool:
+    if os.environ.get("GENAI_API_KEY", "").strip():
+        return True
+    env = ROOT / ".env"
+    return env.exists() and any(line.partition("=")[0].strip() == "GENAI_API_KEY" and line.partition("=")[2].strip()
+                                for line in env.read_text().splitlines())
+
+
+def run_reconciliation(mode: str = "saved") -> dict:
+    """FCFF gap reconciliation. 'saved' (default) needs no key; 'live' makes a new guarded model call."""
+    if mode == "saved":
+        result = fcff_gap.reconcile_saved_run(SAVED_AI_RUN)
+        return dict(result, ai_mode=f"saved: guard-verified run {SAVED_AI_RUN} re-reconciled in code; "
+                                    "no API call, no key needed")
+    if mode == "live":
+        if not ai_key_available():
+            raise SystemExit("Live AI mode needs GENAI_API_KEY in the environment or in .env, and it is not set. "
+                             "Run without --live-ai to use the saved guard-verified run.")
+        summary = fcff_gap.run_fcff_gap_review()
+        return dict(summary, ai_mode=f"live: new call to {fcff_gap.MODEL}, run {summary['run']}")
+    raise ValueError(f"Unknown AI mode {mode!r}; use 'saved' or 'live'.")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--live-ai", action="store_true", help="make a new guarded model call (needs GENAI_API_KEY)")
+    args = parser.parse_args()
+    if args.live_ai and not ai_key_available():
+        run_reconciliation("live")  # exits with the missing-key message before any model runs
     rate_info = load_rate()
     name = rate_info["experiment"] and f"experiment_{rate_info['experiment']}"
     out_dir = ROOT / "records" / (name or f"baseline_{rate_info['decision_date']}")
     result = run_system(rate_info, out_dir)
     print(json.dumps(result, indent=2))
     print(f"Saved to {out_dir.relative_to(ROOT)}/")
+    reconciliation = run_reconciliation("live" if args.live_ai else "saved")
+    print(f"\nAI mode: {reconciliation['ai_mode']}")
+    print(f"FCFF reconciliation: {reconciliation['status']}")
 
 
 if __name__ == "__main__":

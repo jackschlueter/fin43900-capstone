@@ -1,33 +1,175 @@
-"""Capstone committee system — skeleton. Run: python -m streamlit run app.py"""
+"""FIN 43900 capstone: Costco x Meridian shared-rate system.
 
+    python -m streamlit run app.py
+
+Needs no API key: the baseline is recomputed at the 2026-10-16 rate, the locked
+experiment and the AI run are read from their saved records.
+"""
+
+import json
+import tempfile
+from pathlib import Path
+
+import pandas as pd
 import streamlit as st
 
-from shared_rate import VINTAGES, shared_rate
+from config import load_rate
+from system import SAVED_AI_RUN, check_consistency, run_reconciliation, run_system
 
-st.set_page_config(page_title="Capstone Committee System", layout="wide")
-st.title("Capstone committee system")
-st.caption("Education, not investment advice. Skeleton: only the shared rate is wired.")
+ROOT = Path(__file__).resolve().parent
+RECORDS = ROOT / "records"
+EXPERIMENT_DIR = RECORDS / "experiment_rate_2026-11-02"
 
-with st.sidebar:
-    vintage = st.selectbox("DGS10 ALFRED vintage", tuple(VINTAGES))
-    decision_date = st.text_input("Decision date (YYYY-MM-DD)", vintage)
+st.set_page_config(page_title="Costco Meridian Rate Link", layout="wide")
+st.title("Costco × Meridian: shared-rate committee system")
+st.markdown(
+    "**AI use.** I used Claude Code (Claude Opus 5.5) to build and test this system's code and to draft its "
+    "documentation, and Purdue GenAI Studio (model `gemma4:26b-a4b`) to list 10-K items that could explain the "
+    "FCFF gap, every item checked by a code guard before use. The analysis, the judgments and the committee "
+    "decision are mine.\n\n"
+    "**Education, not investment advice.** This is an academic project using course-provided and dated public "
+    "inputs. Its results are for educational purposes only and should not be relied upon for actual investment "
+    "decisions.")
 
-rate_tab, valuation_tab, mandate_tab, decision_tab = st.tabs(
-    ["Shared rate", "Valuation (Costco)", "Mandate (Meridian)", "Decision"])
 
-with rate_tab:
+def weights_text(weights):
+    return "/".join(f"{w * 100:.0f}" for w in weights)
+
+
+def mix_rows(meridian):
+    rows = []
+    for label, key in (("Base case (4.30% training 10-year return)", "base_case"),
+                       (f"Signal stress (10-year = {meridian['rate']:.2%})", "signal_stress")):
+        m = meridian[key]
+        rows.append({"Run": label, "Bills/10-yr/IG/Equity": weights_text(m["weights"]),
+                     "Return": f"{m['return']:.2%}", "Volatility": f"{m['volatility']:.2%}",
+                     "95% loss": f"{m['loss95']:.2%}", "Reserve": f"{m['reserve']:.0%}"})
+    return pd.DataFrame(rows)
+
+
+@st.cache_data
+def baseline():
+    rate = load_rate()
+    if rate["experiment"] is not None:
+        raise RuntimeError("config.json is set to an experiment; the app shows the baseline only.")
+    with tempfile.TemporaryDirectory() as tmp:
+        return run_system(rate, Path(tmp))
+
+
+@st.cache_data
+def reconciliation():
+    return run_reconciliation("saved")
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+base_tab, link_tab, experiment_tab, fcff_tab = st.tabs(
+    ["Baseline", "Rate link and cross-check", "Locked experiment", "FCFF reconciliation"])
+
+result = baseline()
+config, costco, meridian = result["config"], result["costco"], result["meridian"]
+
+with base_tab:
+    st.subheader(f"Baseline: 10-year Treasury {config['yield_pct']:.2f}% on {config['rate_observation_date']}")
+    a, b, c = st.columns(3)
+    a.metric("Decision date", config["decision_date"])
+    b.metric("DGS10 yield", f"{config['yield_pct']:.2f}%")
+    c.metric("ALFRED vintage", config["vintage"])
+    st.markdown("**Costco FCFF DCF** (Project 1 model, unchanged; WACC rebuilt from the shared rate)")
+    left, right = st.columns(2)
+    left.dataframe(pd.DataFrame([
+        {"Beta case": case, "WACC": f"{costco['wacc'][key]:.4%}"}
+        for case, key in (("low (raw weekly)", "wacc_low_beta"), ("base (adjusted weekly)", "wacc_base"),
+                          ("high (raw monthly)", "wacc_high_beta"))]), hide_index=True)
+    right.dataframe(pd.DataFrame([
+        {"Terminal RONIC case": case, "Value per share (base WACC)": f"${costco['value_per_share'][case]:,.2f}"}
+        for case in ("low", "base", "high")]), hide_index=True)
+    st.caption(f"Active base: base RONIC (25%) at base WACC. Model checks: {costco['checks']}.")
+    st.markdown("**Meridian reserve** (Project 2 optimizer, unchanged)")
+    st.dataframe(mix_rows(meridian), hide_index=True)
+
+with link_tab:
+    st.subheader("One rate, two components")
+    st.dataframe(pd.DataFrame([
+        {"Component": "Costco (Project 1)", "Where the rate enters":
+            "Cost of equity = rate + beta × 4.20% ERP; pretax cost of debt = rate + 0.61% AA spread; "
+            "low/base/high WACC", "Rate used": f"{costco['rate']:.2%}",
+         "Observed": costco["rate_observation_date"], "Vintage": costco["vintage"]},
+        {"Component": "Meridian (Project 2)", "Where the rate enters":
+            "10-year sleeve return in the Signal stress only; base case keeps the 4.30% training return",
+         "Rate used": f"{meridian['rate']:.2%}", "Observed": meridian["rate_observation_date"],
+         "Vintage": meridian["vintage"]}]), hide_index=True)
     try:
-        r = shared_rate(decision_date, vintage)
-    except ValueError as err:
-        st.error(str(err))
+        check_consistency(result)
+    except (AssertionError, ValueError) as err:
+        st.error(f"Cross-component check: FAIL. {err}")
     else:
-        a, b, c = st.columns(3)
-        a.metric("10-year yield", f"{r['yield_pct']:.2f}%")
-        b.metric("Observation date", r["observation_date"])
-        c.metric("Vintage", r["vintage"])
-        st.write("This one rate feeds Costco's cost of equity and Meridian's 10-year sleeve. "
-                 "Project 1 used 5.09% (2026-10-16); Project 2's signal used 4.98% (2026-10-29). Same series, different dates.")
+        st.success("Cross-component check: PASS. Both components used the config's decision date, "
+                   "rate observation date, vintage and rate.")
+    st.caption(read_json(ROOT / "config.json")["note"])
 
-for tab in (valuation_tab, mandate_tab, decision_tab):
-    with tab:
-        st.info("Not built yet. Waiting on the design decision and the committed prediction file.")
+with experiment_tab:
+    st.subheader("Locked experiment: 10-year yield 5.09% (2026-10-16) → 4.91% (2026-11-02)")
+    st.write("Prediction committed `2f8c8d1` (2026-12-08 16:40:24 −05:00) before the single run, committed "
+             "`3e91a01` (16:42:23). Read from the saved records; the app does not rerun the experiment.")
+    exp = read_json(EXPERIMENT_DIR / "system_output.json")
+    st.dataframe(pd.DataFrame([
+        {"Measure": "10-year yield", "Baseline": f"{costco['rate']:.2%}", "Experiment": f"{exp['costco']['rate']:.2%}"},
+        {"Measure": "Costco base WACC", "Baseline": f"{costco['wacc']['wacc_base']:.4%}",
+         "Experiment": f"{exp['costco']['wacc']['wacc_base']:.4%}"},
+        {"Measure": "Costco base value per share", "Baseline": f"${costco['value_per_share']['base']:,.2f}",
+         "Experiment": f"${exp['costco']['value_per_share']['base']:,.2f}"},
+        {"Measure": "Meridian Signal stress mix", "Baseline": weights_text(meridian["signal_stress"]["weights"]),
+         "Experiment": weights_text(exp["meridian"]["signal_stress"]["weights"])},
+        {"Measure": "Meridian base-case mix", "Baseline": weights_text(meridian["base_case"]["weights"]),
+         "Experiment": weights_text(exp["meridian"]["base_case"]["weights"])},
+    ]), hide_index=True)
+    st.markdown("**Prediction vs actual: hit/miss table** (`records/experiment_rate_2026-11-02/score.md`)")
+    score = (EXPERIMENT_DIR / "score.md").read_text(encoding="utf-8")
+    st.markdown(score.split("\n", 1)[1])
+    with st.expander("Locked prediction file (records/locked_changed_input_prediction.md)"):
+        st.markdown((RECORDS / "locked_changed_input_prediction.md").read_text(encoding="utf-8"))
+
+with fcff_tab:
+    rec = reconciliation()
+    st.subheader("FCFF gap: FY2026 actual vs FY2027 forecast")
+    st.info(f"AI mode: {rec['ai_mode']}. A live model call is available only from the command line: "
+            "`python system.py --live-ai` (needs GENAI_API_KEY).")
+    a, b, c = st.columns(3)
+    a.metric("FY2026 actual FCFF ($M)", f"{rec['fy2026_actual_fcff']:,.2f}")
+    b.metric("FY2027 forecast FCFF ($M)", f"{rec['fy2027_forecast_fcff']:,.2f}")
+    c.metric("Gap ($M)", f"{rec['gap']:,.2f}")
+
+    guard_file = sorted((RECORDS / "ai_runs").glob(f"{SAVED_AI_RUN}_attempt*_guard.json"))[-1]
+    guard = read_json(guard_file)
+    adjusted = {a["category"]: a for a in rec["adjustments_applied"]}
+    st.markdown(f"**Guard-verified items** (`{guard_file.name}`: guard "
+                f"{'PASSED' if guard['passed'] else 'FAILED'}; model `{guard['model']}`)")
+    st.dataframe(pd.DataFrame([
+        {"Category": i["category"], "Direction": i["direction"], "AI amount ($M)": i["amount_usd_millions"],
+         "Used amount ($M)": adjusted[i["category"]]["adjusted_amount"] if i["category"] in adjusted
+         else i["amount_usd_millions"], "Page": i["page"], "Verbatim quote": i["quote"]}
+        for i in guard["items"]]), hide_index=True)
+
+    for adj in rec["adjustments_applied"]:
+        st.markdown(f"**Analyst adjustment, {adj['category']} item** ({adj['reviewer']}, {adj['date']}; "
+                    f"method `{adj['method']}`): AI amount **{adj['original_ai_amount']:,.2f}** → adjusted "
+                    f"**{adj['adjusted_amount']:,.2f}**")
+        st.markdown("> " + adj["reason"].replace("\n", "\n>\n> "))
+
+    after = rec["adjusted"] or {"by_category": rec["by_category"], "explained_net": rec["explained_net"],
+                                "unexplained": rec["unexplained"]}
+    categories = sorted(set(rec["by_category"]) | set(after["by_category"]))
+    rows = [{"Category": c, "Net before adjustment ($M)": rec["by_category"].get(c, {}).get("net", 0.0),
+             "Net after adjustment ($M)": after["by_category"].get(c, {}).get("net", 0.0)} for c in categories]
+    rows += [{"Category": "Verified items, net", "Net before adjustment ($M)": rec["explained_net"],
+              "Net after adjustment ($M)": after["explained_net"]},
+             {"Category": "Not accounted for", "Net before adjustment ($M)": rec["unexplained"],
+              "Net after adjustment ($M)": after["unexplained"]}]
+    st.markdown("**Totals computed by code**")
+    st.dataframe(pd.DataFrame(rows), hide_index=True)
+    st.warning(rec["status"].split(" Analyst adjustment")[0] +
+               (f" After adjustment: {after['unexplained']:,.2f} not accounted for." if rec["adjusted"] else "") +
+               " Candidate amounts may overlap and need analyst review; the gap is not resolved.")

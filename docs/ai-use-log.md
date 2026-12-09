@@ -5,11 +5,50 @@
 | Use | Tool / model | Endpoint | Status |
 |---|---|---|---|
 | Build assistant | Claude Code (Claude Opus 5.5, `claude-opus-5-5`) | — | In use from 2026-12-08 |
-| System's AI component | Purdue GenAI Studio, model `gemma4:26b-a4b` | `https://genai.rcac.purdue.edu/api/chat/completions` | Not built; waits for Phase 4. Key read from `GENAI_API_KEY` in `.env` (git-ignored). |
+| System's AI component | Purdue GenAI Studio, model `gemma4:26b-a4b` | `https://genai.rcac.purdue.edu/api/chat/completions` | Built in Phase 4b: `ai/fcff_gap.py::run_fcff_gap_review()` (model call), `guard()` (verification), `reconcile()` and `reconcile_saved_run()` (code arithmetic and analyst adjustments). Smoke test: `tools/ai_smoke_test.py`. Key read from `GENAI_API_KEY` in the environment or git-ignored `.env`; needed only for a live call. |
 
 ## Log
 
 - 2026-12-08 — Claude Code built the skeleton: `shared_rate.py`, `test_shared_rate.py`, `app.py`, README stub and CLAUDE.md guardrails. No changed-input experiment run.
+
+## Phase 2 — shared-rate link and 2026-10-16 baseline (2026-12-08)
+
+- **Decided by Jack Schlueter:** the system is the shared-rate link (no COST position, no mandate test on Costco). Decision date 2026-10-16. The 5.09% rate feeds Meridian's Signal stress only; Meridian's base case keeps its 4.30% training return. 5.09% is the system baseline, not an experiment.
+- **What AI did (Claude Code):** listed every place each project reads or hardcodes a rate. Built `config.json` and `config.py` (one decision date and one DGS10 rate, read from the saved 2026-11-03 ALFRED vintage), `system.py` (rebuilds Costco's low/base/high WACC from the shared rate and runs Project 1's DCF unchanged; runs Meridian's base case and Signal stress), and `test_system.py` (a cross-component check that fails if the components used different dates, vintages or rates). Copied Project 2 into `project2/`. Rounded the rebuilt WACC to the 9 decimals Project 1 saved; at full precision one output line (PV terminal value) differed by $0.01. Ran the baseline and saved `records/baseline_2026-10-16/`; Costco's output is byte-identical to Project 1's saved output. Wrote `records/costco_active_base_note.md` ($365.52 active base; $303.55 superseded terminal-method value). Commit `9d87eae`.
+- **Follow-up (commit `1f8e15b`):** added `rate_observation_date` and the single named experiment `rate_2026-11-02`, with stub-only tests. Regenerated the baseline record at 5.09%; only field names changed.
+- **Disclosed:** the saved vintage file is later than the decision date. The 2026-10-16 value is 5.09% in both saved vintages, and no value differs on their common dates.
+
+**Review (Jack Schlueter, date):** 
+
+**Accepted / changed / rejected, and why:** 
+
+## Phase 3 — locked changed-input experiment (2026-12-08)
+
+- **Prediction:** written by Jack Schlueter without AI (Claude reviewed his arithmetic and formatted his text, as the file states). Committed verbatim as `records/locked_changed_input_prediction.md`, commit `2f8c8d1`, 16:40:24 −05:00, and pushed before the run.
+- **What AI did (Claude Code):** after Jack confirmed, ran the named experiment once (rate observed 2026-11-02, 4.91%, 2026-11-03 vintage; every other input at its 2026-10-16 value). Restored `config.json` to the baseline immediately afterwards. Scored the saved output mechanically against the prediction's hit/miss table with no interpretation, and saved `records/experiment_rate_2026-11-02/` including `score.md`. Commit `3e91a01`, 16:42:23 −05:00. Did not edit the prediction file.
+- **Result:** 8 of 8 hit. Costco WACC 8.3307%, base value $377.29; Meridian Signal stress 5/40/0/55; Meridian base case unchanged at 0/20/25/55.
+
+**Review (Jack Schlueter, date):** 
+
+**Accepted / changed / rejected, and why:** 
+
+## Phase 4a — bundle the FY2026 10-K text (2026-12-09)
+
+- **What AI did (Claude Code):** wrote `tools/ai_smoke_test.py` (model list plus one chat call; PASS, commit `493488c`). Downloaded Costco's FY2026 10-K from SEC EDGAR with the User-Agent from `SEC_USER_AGENT` (`tools/fetch_sec.py`), converted it to `project1/data/COST_2026_10-K.md` (`tools/edgar_html_to_md.py`), and built the verbatim excerpt `project1/data/COST_2026_10-K_cashflow_excerpt.md` (`tools/build_cashflow_excerpt.py`). Appended the URL, download time and SHA-256 to `project1/data/sources.md`. `tools/check_10k_figures.py` found all 85 figures in `COST_FY2026_reported_inputs.json` as printed; the debt-maturity table cited as page 52 is on page 53 (recorded; JSON unchanged). Commit `dbad044`.
+- **Corrected during the work:** the first conversion split two words, and two excerpt labels used the wrong note numbers. Both were fixed before the commit.
+
+**Review (Jack Schlueter, date):** 
+
+**Accepted / changed / rejected, and why:** 
+
+## Phase 4b — guarded AI review of the FCFF gap (2026-12-09)
+
+- **What AI did (Claude Code):** built `ai/fcff_gap.py`. `run_fcff_gap_review()` asks `gemma4:26b-a4b` for excerpt items that could explain FY2026 actual FCFF ($9,491.20M) exceeding the FY2027 forecast ($6,004.58M). `guard()` rejects the whole output unless the JSON schema and categories are valid, every quote is verbatim and on its cited page, every number appears in the excerpt (Lab 19 token pattern), and every page exists. `reconcile()` does all arithmetic in code. Added 17 guard tests with fabricated outputs; they make no API calls. Commit `ff8c619`.
+- **What the model (gemma4:26b-a4b) did:** first real call, run `20261209T214254Z`; the guard passed on attempt 1. It returned 4 items: IEEPA tariff refunds $184M (one_off), discrete tax benefits $83M (tax), accounts payable $2,755M and merchandise inventories $1,153M (working_capital_timing). Code: net $1,869.00M; $1,617.62M of the $3,486.62M gap not accounted for. Raw output, guard result and summary saved in `records/ai_runs/`.
+
+**Review (Jack Schlueter, date):** 
+
+**Accepted / changed / rejected, and why:** 
 
 ## Phase 4c — analyst adjustment to the FCFF gap reconciliation (2026-12-09)
 
