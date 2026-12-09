@@ -2,9 +2,13 @@
 
 import os
 import unittest
+from pathlib import Path
 from unittest import mock
 
 from streamlit.testing.v1 import AppTest
+
+
+ROOT = Path(__file__).resolve().parent
 
 
 class AppTests(unittest.TestCase):
@@ -15,8 +19,13 @@ class AppTests(unittest.TestCase):
         self.assertEqual([t.label for t in at.tabs],
                          ["Baseline", "Rate link and cross-check", "Locked experiment", "FCFF reconciliation"])
         text = " ".join(m.value for m in at.markdown)
-        self.assertIn("**AI use.**", text)
-        self.assertIn("**Education, not investment advice.**", text)
+        memo = (ROOT / "docs" / "decision-memo.md").read_text(encoding="utf-8").split("\n")
+        ai_statement, education = memo[8], memo[10]
+        self.assertTrue(ai_statement.startswith("I used Claude Code") and education.startswith("Education, not"))
+        self.assertIn(ai_statement + "\n\n" + education, [m.value for m in at.markdown])  # word for word
+        readme = (ROOT / "README.md").read_text(encoding="utf-8").split("\n")
+        self.assertIn(ai_statement, readme)
+        self.assertIn(education, readme)
         self.assertTrue(any("Cross-component check: PASS" in s.value for s in at.success))
         failure = [e.value for e in at.tabs[1].error]
         self.assertTrue(failure and failure[0].startswith("Cross-component check: FAIL"), failure)
@@ -31,7 +40,7 @@ class AppTests(unittest.TestCase):
         totals = at.tabs[3].dataframe[0].value.set_index("Category")
         self.assertEqual(totals.loc["Not accounted for"].tolist(), ["1,617.62", "1,662.87"])
         self.assertEqual(totals.loc["Verified items, net"].tolist(), ["1,869.00", "1,823.75"])
-        statements_index = next(i for i, m in enumerate(at.main) if "**AI use.**" in getattr(m, "value", ""))
+        statements_index = next(i for i, m in enumerate(at.main) if getattr(m, "value", "").startswith("I used Claude Code"))
         tabs_index = next(i for i, m in enumerate(at.main) if type(m).__name__ == "Tab")
         self.assertLess(statements_index, tabs_index)  # statements sit above the tabs
 

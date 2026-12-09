@@ -18,19 +18,18 @@ from failure_demo import SOURCES, run_demo
 from system import check_consistency, run_reconciliation, run_system
 
 ROOT = Path(__file__).resolve().parent
+# Opening statements, copied word for word from docs/decision-memo.md.
+STATEMENTS = (
+    "I used Claude Code (Claude Opus 5.5) to build and test the code and draft documentation. I also used Claude chat to help explain concepts, review my drafts, and provide feedback throughout the project. I used GenAI Studio's `gemma4:26b-a4b` to identify items in Costco's 10-K excerpt that could explain the FCFF gap, with a code-based guard checking each item before use. The analysis, judgments, and committee decision are mine."
+    "\n\n"
+    'Education, not investment advice. This is an academic project using course-provided and dated public inputs. Its results are for educational purposes only and should not be relied upon for actual investment decisions.'
+)
 RECORDS = ROOT / "records"
 EXPERIMENT_DIR = RECORDS / "experiment_rate_2026-11-02"
 
 st.set_page_config(page_title="Costco Meridian Rate Link", layout="wide")
 st.title("Costco × Meridian: shared-rate committee system")
-st.markdown(
-    "**AI use.** I used Claude Code (Claude Opus 5.5) to build and test this system's code and to draft its "
-    "documentation, and Purdue GenAI Studio (model `gemma4:26b-a4b`) to list 10-K items that could explain the "
-    "FCFF gap, every item checked by a code guard before use. The analysis, the judgments and the committee "
-    "decision are mine.\n\n"
-    "**Education, not investment advice.** This is an academic project using course-provided and dated public "
-    "inputs. Its results are for educational purposes only and should not be relied upon for actual investment "
-    "decisions.")
+st.markdown(STATEMENTS)
 
 
 def money(value):
