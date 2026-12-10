@@ -8,7 +8,7 @@ Repository: <https://github.com/jackschlueter/fin43900-capstone>
 |---|---|
 | README | <https://github.com/jackschlueter/fin43900-capstone/blob/main/README.md> |
 | Decision memo | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/decision-memo.md> |
-| Validation and AI-use doc | TBD |
+| Validation and AI-use doc | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/validation-and-ai-use.md> |
 | AI-use log | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/ai-use-log.md> |
 | Reuse disclosure (REUSE.md) | <https://github.com/jackschlueter/fin43900-capstone/blob/main/REUSE.md> |
 | Launch post | TBD |
