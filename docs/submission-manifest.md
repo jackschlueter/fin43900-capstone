@@ -13,11 +13,51 @@ Repository: <https://github.com/jackschlueter/fin43900-capstone>
 | Reuse disclosure (REUSE.md) | <https://github.com/jackschlueter/fin43900-capstone/blob/main/REUSE.md> |
 | Launch post | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/launch-post.md> |
 | Video 1 | TBD |
-| Video 1 transcript | TBD |
+| Video 1 transcript | TBD (planned path: `docs/transcripts/transcript-video-1.txt`) |
 | Video 2 | TBD |
-| Video 2 transcript | TBD |
+| Video 2 transcript | TBD (planned path: `docs/transcripts/transcript-video-2.txt`) |
 | Video 3 | TBD |
-| Video 3 transcript | TBD |
+| Video 3 transcript | TBD (planned path: `docs/transcripts/transcript-video-3.txt`) |
+
+## Videos
+
+Fill in after recording. Videos are on YouTube; transcripts live under `docs/transcripts/` so they do not collide with Project 2's `project2/transcript-video-*.txt`.
+
+| Field | Video 1 | Video 2 | Video 3 |
+|---|---|---|---|
+| Title | TBD | TBD | TBD |
+| YouTube link | TBD | TBD | TBD |
+| Duration | TBD | TBD | TBD |
+| Timestamp index | TBD | TBD | TBD |
+| Visibility (Unlisted or Public) | TBD | TBD | TBD |
+| Confirmed viewable while logged out (date checked) | TBD | TBD | TBD |
+| Transcript (planned path) | `docs/transcripts/transcript-video-1.txt` | `docs/transcripts/transcript-video-2.txt` | `docs/transcripts/transcript-video-3.txt` |
+
+## Frozen files at submission
+
+Final commit hash: TBD
+
+Check each file at the final commit before submitting.
+
+- [ ] `README.md`
+- [ ] `REUSE.md`
+- [ ] `docs/decision-memo.md`
+- [ ] `docs/validation-and-ai-use.md`
+- [ ] `docs/ai-use-log.md`
+- [ ] `docs/launch-post.md`
+- [ ] `docs/submission-manifest.md`
+- [ ] `docs/transcripts/transcript-video-1.txt` (TBD)
+- [ ] `docs/transcripts/transcript-video-2.txt` (TBD)
+- [ ] `docs/transcripts/transcript-video-3.txt` (TBD)
+- [ ] `records/visible_output.md`
+- [ ] `records/baseline_2026-10-16/`
+- [ ] `records/experiment_rate_2026-11-02/`
+- [ ] `records/locked_changed_input_prediction.md`
+- [ ] `records/cross_component_failure_demo.md`
+- [ ] `records/ai_runs/`
+- [ ] `records/analyst_adjustments.json`
+- [ ] `config.json`, `config.py`, `shared_rate.py`, `system.py`, `failure_demo.py`, `app.py`, `ai/fcff_gap.py`
+- [ ] Tests: `test_shared_rate.py`, `test_system.py`, `test_ai_guard.py`, `test_app.py`, `test_failure_demo.py`
 
 ## AI component
 

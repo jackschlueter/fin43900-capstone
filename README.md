@@ -39,4 +39,11 @@ python -m unittest test_shared_rate.py test_system.py test_ai_guard.py test_app.
 python failure_demo.py        # cross-component check on the original projects' rates (expected FAIL)
 ```
 
+## First-run problems and limits
+
+- **Run inside the virtual environment.** Streamlit, pandas and numpy are installed only in `.venv`. Running `python -m streamlit run app.py` with a system Python that lacks them fails with `No module named streamlit`. Fix: `source .venv/bin/activate` first, or call `.venv/bin/python` directly.
+- **Optional `--live-ai` step on python.org Python for macOS.** That build ships without a certificate bundle, so HTTPS calls to GenAI Studio can fail with `CERTIFICATE_VERIFY_FAILED`. The code falls back to `certifi`, if installed, or the macOS bundle at `/etc/ssl/cert.pem`, with verification kept on. If both are missing, run `Install Certificates.command` from the Python folder in Applications. The default saved mode makes no network call and is not affected.
+- **`--live-ai` needs `GENAI_API_KEY`.** Without it, the command stops with a clear message before running anything. The app and the default `python system.py` need no key.
+- **Cold runs passed.** Fresh clones with no `.env` and a fresh virtual environment from `requirements.txt` on Python 3.14 passed all tests, ran `python system.py` and `python failure_demo.py`, and served the app with no errors.
+
 See [docs/submission-manifest.md](docs/submission-manifest.md) for the AI component and [CLAUDE.md](CLAUDE.md) for the rules the build followed.
