@@ -10,9 +10,9 @@ I used Claude Code (Claude Opus 5.5) to build and test the code and draft docume
 
 Education, not investment advice. This is an academic project using course-provided and dated public inputs. Its results are for educational purposes only and should not be relied upon for actual investment decisions.
 
-**Portfolio action: PILOT.** I recommend moving forward with a simulated portfolio as long as it meets the 6.50% return hurdle, maintains a minimum liquidity reserve of 3%, and stays within the proposed 10% loss limit.
+**Portfolio action: PILOT.** I recommend moving forward with a simulated portfolio as long as it meets the 6.50% return hurdle, maintains a minimum liquidity reserve of 3%, and stays within the proposed 10% loss limit. Committee ask: I am asking the committee to approve a 90-day simulated portfolio pilot, including the proposed risk limits, monitoring requirements, and review checkpoints. This approval does not authorize the allocation of live capital or any actual trades, and the results must be brought back to the committee before full implementation is considered.
 
-**System verdict: REVISE.** Before approving the system, I need to address the remaining FCFF gap, verify the availability of the Treasury yield on the original decision date, and validate the portfolio's expected return assumptions.
+**System verdict: REVISE.** Before approving the system, I need to address the remaining FCFF gap, verify the availability of the Treasury yield on the original decision date, and validate the portfolio's expected return assumptions. Committee ask: I am asking the committee to withhold approval of the integrated system and return it to the analyst for revision. I would resubmit the system for approval once at least 90% of the FCFF gap is explained using filing evidence, the shared Treasury rate is verified using a decision-date-appropriate data vintage, Meridian's expected return assumptions are independently validated, and the analyst review of the AI-generated items is completed.
 
 ## 1. Action and Conditions
 
