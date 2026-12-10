@@ -36,5 +36,35 @@ class FailureDemoTests(unittest.TestCase):
             self.assertIn(reason, text)
 
 
+class FailureDemoWriteTests(unittest.TestCase):
+    """Default run prints only; --write-record writes. The committed record is never touched here."""
+
+    def test_default_run_writes_nothing(self):
+        import contextlib, io
+        before = failure_demo.RECORD.read_bytes()
+        with mock.patch.object(failure_demo, "write_record") as write, contextlib.redirect_stdout(io.StringIO()) as out:
+            demo = failure_demo.main([])
+        write.assert_not_called()
+        self.assertEqual(demo["verdict"], "FAIL")
+        self.assertIn("Nothing written", out.getvalue())
+        self.assertEqual(failure_demo.RECORD.read_bytes(), before)
+
+    def test_write_record_flag_writes_the_record(self):
+        import contextlib, io, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "record.md"
+            real_write = failure_demo.write_record
+            with mock.patch.object(failure_demo, "write_record",
+                                   side_effect=lambda demo: real_write(demo, "2026-12-09", target)) as write, \
+                    contextlib.redirect_stdout(io.StringIO()):
+                demo = failure_demo.main(["--write-record"])
+            write.assert_called_once()
+            text = target.read_text(encoding="utf-8")
+        self.assertIn("**Verdict: FAIL**", text)
+        for reason in demo["reasons"]:
+            self.assertIn(reason, text)
+
+
 if __name__ == "__main__":
     unittest.main()

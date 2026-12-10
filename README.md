@@ -36,11 +36,14 @@ Command line and tests:
 python system.py              # baseline at the config rate + FCFF reconciliation from the saved AI run
 python system.py --live-ai    # optional: new guarded model call; needs GENAI_API_KEY in the environment or .env
 python -m unittest test_shared_rate.py test_system.py test_ai_guard.py test_app.py test_failure_demo.py
-python failure_demo.py        # cross-component check on the original projects' rates (expected FAIL)
+python failure_demo.py        # cross-component check on the original projects' rates (expected FAIL); prints only
+python failure_demo.py --write-record   # also rewrites records/cross_component_failure_demo.md, dated today
 ```
 
 ## First-run problems and limits
 
+- **Streamlit asks for an email on its first run.** On a machine where Streamlit has never run, `python -m streamlit run app.py` prints a welcome message, asks for an email address and waits. Press Enter to skip it; the app then starts. This was the first failure a clean-clone run hit, and pressing Enter resolved it.
+- **Port 8501 busy.** If another program is using port 8501, Streamlit uses the next free port and prints the address to open.
 - **Run inside the virtual environment.** Streamlit, pandas and numpy are installed only in `.venv`. Running `python -m streamlit run app.py` with a system Python that lacks them fails with `No module named streamlit`. Fix: `source .venv/bin/activate` first, or call `.venv/bin/python` directly.
 - **Optional `--live-ai` step on python.org Python for macOS.** That build ships without a certificate bundle, so HTTPS calls to GenAI Studio can fail with `CERTIFICATE_VERIFY_FAILED`. The code falls back to `certifi`, if installed, or the macOS bundle at `/etc/ssl/cert.pem`, with verification kept on. If both are missing, run `Install Certificates.command` from the Python folder in Applications. The default saved mode makes no network call and is not affected.
 - **`--live-ai` needs `GENAI_API_KEY`.** Without it, the command stops with a clear message before running anything. The app and the default `python system.py` need no key.
