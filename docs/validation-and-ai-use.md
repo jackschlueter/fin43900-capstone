@@ -85,3 +85,8 @@ This correction reduced the net amount of the guard-verified candidate items fro
 - Guard implementation: [ai/fcff_gap.py](https://github.com/jackschlueter/fin43900-capstone/blob/main/ai/fcff_gap.py)
 - Filing evidence: [project1/data/COST_2026_10-K.md](https://github.com/jackschlueter/fin43900-capstone/blob/main/project1/data/COST_2026_10-K.md)
 - Before-and-after results: FCFF reconciliation tab in the integrated application.
+
+## What AI Did Well
+
+AI saved me a significant amount of time by helping integrate my two projects into one application, troubleshoot coding issues, and develop automated tests. It also helped me identify potential explanations for the FCFF gap in Costco's 10-K excerpt, giving me a starting point for my own financial analysis rather than having to search through the filing from scratch.
+

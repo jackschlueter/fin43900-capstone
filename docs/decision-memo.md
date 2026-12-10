@@ -74,6 +74,9 @@ The system is useful for analysis and sensitivity testing, but I do not believe 
 
 Although the system provides useful information, there are several conclusions I cannot confidently make based on its results.
 
+The 6.51% expected return is before costs, and the comparison against the 6.50% hurdle assumes zero costs. Since Meridian's mandate requires returns net of costs, the one-basis-point margin leaves very little room for expenses and does not establish that the portfolio meets its net return objective.
+
+
 - **Costco's actual intrinsic value.** My DCF produces a value of $365.52 per share, which is approximately 37% of the October 16 market price of $989.11. The reverse DCF requires a perpetual terminal growth rate of 6.91% to justify that market price while holding the other assumptions constant. This shows a significant difference between my model's assumptions and what would be required to justify the market price. It does not prove that Costco is overvalued or that the market is wrong.
 
 - **The accuracy of my forecast.** I cannot establish whether Costco's future FCFF, terminal growth rate, or return on new invested capital will match my assumptions.

@@ -4,7 +4,7 @@
 
 | Use | Tool / model | Endpoint | Status |
 |---|---|---|---|
-| Build assistant | Claude Code (Claude Opus 5.5, `claude-opus-5-5`) | — | In use from 2026-12-08 |
+| Build assistant | Claude Code (Claude Opus 5.5, `claude-opus-5-5`) | — | In use from 2026-12-08 to 2026-12-10 |
 | System's AI component | Purdue GenAI Studio, model `gemma4:26b-a4b` | `https://genai.rcac.purdue.edu/api/chat/completions` | Built in Phase 4b: `ai/fcff_gap.py::run_fcff_gap_review()` (model call), `guard()` (verification), `reconcile()` and `reconcile_saved_run()` (code arithmetic and analyst adjustments). Smoke test: `tools/ai_smoke_test.py`. Key read from `GENAI_API_KEY` in the environment or git-ignored `.env`; needed only for a live call. |
 
 Prompt for the GenAI Studio call: `ai/fcff_gap.py`, `build_messages()`.
@@ -71,4 +71,5 @@ I used Claude chat throughout the project to help explain financial and technica
   - Made `failure_demo.py` print only by default, with `--write-record` to write the record; tests and README updated. Commit `2e42584`, 2026-12-10.
   - Committed my committee-ask text in the decision memo without editing it. Commits `a8fa1cb` and `4111f80`, 2026-12-10.
 
-**Review (Jack Schlueter, 2026-12-10):**
+**Review (Jack Schlueter, 2026-12-10):** I reviewed Claude Code's later work by having it run tests, perform fresh-clone runs, and check my documentation against the original sources. The fresh-clone runs revealed two issues, and I decided to add an Enter-key note to the README instead of changing the run command and make the failure demonstration non-destructive so it would not overwrite the committed record. I also accepted feedback on three wordings in my launch post and tightened my committee ask after Claude Code identified that my Treasury vintage requirement was less specific than my reversal trigger. I accepted the final implementation because the tests and verification checks provided evidence that the system worked as intended, rather than simply trusting the AI's responses. My recommendations, predictions, and reflections remained my own, and I required Claude Code to preserve my approved wording and opening statements when formatting and committing the documents.
+
