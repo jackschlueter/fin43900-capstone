@@ -5,6 +5,7 @@
 | Use | Tool / model | Endpoint | Status |
 |---|---|---|---|
 | Build assistant | Claude Code (Claude Opus 5.5, `claude-opus-5-5`) | — | In use from 2026-12-08 to 2026-12-10 |
+| Explaining concepts, planning the build, drafting prompts for Claude Code, reviewing my drafts | Claude chat; model and version not recorded | — | Used throughout the capstone; individual session dates not recorded. Repo work ran 2026-12-08 to 2026-12-10. |
 | System's AI component | Purdue GenAI Studio, model `gemma4:26b-a4b` | `https://genai.rcac.purdue.edu/api/chat/completions` | Built in Phase 4b: `ai/fcff_gap.py::run_fcff_gap_review()` (model call), `guard()` (verification), `reconcile()` and `reconcile_saved_run()` (code arithmetic and analyst adjustments). Smoke test: `tools/ai_smoke_test.py`. Key read from `GENAI_API_KEY` in the environment or git-ignored `.env`; needed only for a live call. |
 
 Prompt for the GenAI Studio call: `ai/fcff_gap.py`, `build_messages()`.
