@@ -7,6 +7,9 @@
 | Build assistant | Claude Code (Claude Opus 5.5, `claude-opus-5-5`) | — | In use from 2026-12-08 |
 | System's AI component | Purdue GenAI Studio, model `gemma4:26b-a4b` | `https://genai.rcac.purdue.edu/api/chat/completions` | Built in Phase 4b: `ai/fcff_gap.py::run_fcff_gap_review()` (model call), `guard()` (verification), `reconcile()` and `reconcile_saved_run()` (code arithmetic and analyst adjustments). Smoke test: `tools/ai_smoke_test.py`. Key read from `GENAI_API_KEY` in the environment or git-ignored `.env`; needed only for a live call. |
 
+
+I used Claude chat throughout the project to help explain financial and technical concepts, plan the build, and develop the prompts I gave Claude Code. I also used it to review my drafts and provide feedback on my reasoning, explanations, and documentation. The analysis, final decisions, and written deliverables are my own.
+
 ## Log
 
 - 2026-12-08 — Claude Code built the skeleton: `shared_rate.py`, `test_shared_rate.py`, `app.py`, README stub and CLAUDE.md guardrails. No changed-input experiment run.
@@ -18,9 +21,9 @@
 - **Follow-up (commit `1f8e15b`):** added `rate_observation_date` and the single named experiment `rate_2026-11-02`, with stub-only tests. Regenerated the baseline record at 5.09%; only field names changed.
 - **Disclosed:** the saved vintage file is later than the decision date. The 2026-10-16 value is 5.09% in both saved vintages, and no value differs on their common dates.
 
-**Review (Jack Schlueter, date):** 
+**Review (Jack Schlueter, 2026-12-10):** 
 
-**Accepted / changed / rejected, and why:** 
+**Accepted / changed / rejected, and why:** I accepted the baseline results because Costco's $365.52 valuation and Meridian's 6.51% expected return matched what I expected from my earlier projects. I chose to have the shared Treasury rate affect only Meridian's Signal stress row rather than its base case, and I decided against including Costco as a portfolio position because it falls outside Meridian's mandate. I accepted the November 3 data vintage for this academic project but kept the timing limitation disclosed because I cannot prove that the data was available on the October 16 decision date.
 
 ## Phase 3 — locked changed-input experiment (2026-12-08)
 
@@ -28,25 +31,25 @@
 - **What AI did (Claude Code):** after Jack confirmed, ran the named experiment once (rate observed 2026-11-02, 4.91%, 2026-11-03 vintage; every other input at its 2026-10-16 value). Restored `config.json` to the baseline immediately afterwards. Scored the saved output mechanically against the prediction's hit/miss table with no interpretation, and saved `records/experiment_rate_2026-11-02/` including `score.md`. Commit `3e91a01`, 16:42:23 −05:00. Did not edit the prediction file.
 - **Result:** 8 of 8 hit. Costco WACC 8.3307%, base value $377.29; Meridian Signal stress 5/40/0/55; Meridian base case unchanged at 0/20/25/55.
 
-**Review (Jack Schlueter, date):** 
+**Review (Jack Schlueter, 2026-12-10):** 
 
-**Accepted / changed / rejected, and why:** 
+**Accepted / changed / rejected, and why:** I checked that my prediction was committed and pushed before the experiment was run, and I reviewed the saved scoring against my original hit/miss criteria. I required Claude Code to wait until my prediction was committed and accepted a single run with mechanical scoring because I wanted to prevent any adjustments to my prediction based on the results. Although I got eight out of eight hits, I did not treat this as proof that the system was fully validated because it was only one experiment, and I had already seen previous model outputs, meaning it was not a blind test.
 
 ## Phase 4a — bundle the FY2026 10-K text (2026-12-09)
 
 - **What AI did (Claude Code):** wrote `tools/ai_smoke_test.py` (model list plus one chat call; PASS, commit `493488c`). Downloaded Costco's FY2026 10-K from SEC EDGAR with the User-Agent from `SEC_USER_AGENT` (`tools/fetch_sec.py`), converted it to `project1/data/COST_2026_10-K.md` (`tools/edgar_html_to_md.py`), and built the verbatim excerpt `project1/data/COST_2026_10-K_cashflow_excerpt.md` (`tools/build_cashflow_excerpt.py`). Appended the URL, download time and SHA-256 to `project1/data/sources.md`. `tools/check_10k_figures.py` found all 85 figures in `COST_FY2026_reported_inputs.json` as printed; the debt-maturity table cited as page 52 is on page 53 (recorded; JSON unchanged). Commit `dbad044`.
 - **Corrected during the work:** the first conversion split two words, and two excerpt labels used the wrong note numbers. Both were fixed before the commit.
 
-**Review (Jack Schlueter, date):** 
+**Review (Jack Schlueter, 2026-12-10):** 
 
-**Accepted / changed / rejected, and why:** 
+**Accepted / changed / rejected, and why:** I accepted using the converted 10-K text as the source for the AI review because all 85 reported financial figures were verified against the original filing. I later reviewed page 28 and Note 8 on page 58 myself when correcting the AI's interpretation of Costco's tax benefits. I accepted leaving the debt-maturity table's page reference unchanged because the discrepancy between pages 52 and 53 was documented and did not affect the financial figures used in my model.
 
 ## Phase 4b — guarded AI review of the FCFF gap (2026-12-09)
 
 - **What AI did (Claude Code):** built `ai/fcff_gap.py`. `run_fcff_gap_review()` asks `gemma4:26b-a4b` for excerpt items that could explain FY2026 actual FCFF ($9,491.20M) exceeding the FY2027 forecast ($6,004.58M). `guard()` rejects the whole output unless the JSON schema and categories are valid, every quote is verbatim and on its cited page, every number appears in the excerpt (Lab 19 token pattern), and every page exists. `reconcile()` does all arithmetic in code. Added 17 guard tests with fabricated outputs; they make no API calls. Commit `ff8c619`.
 - **What the model (gemma4:26b-a4b) did:** first real call, run `20261209T214254Z`; the guard passed on attempt 1. It returned 4 items: IEEPA tariff refunds $184M (one_off), discrete tax benefits $83M (tax), accounts payable $2,755M and merchandise inventories $1,153M (working_capital_timing). Code: net $1,869.00M; $1,617.62M of the $3,486.62M gap not accounted for. Raw output, guard result and summary saved in `records/ai_runs/`.
 
-**Review (Jack Schlueter, date):** 
+**Review (Jack Schlueter, 2026-12-10):** I reviewed the four items returned by the AI and took a closer look at the tax benefit because I wanted to understand how it related to the tax rate used in my forecast. I challenged the $83 million tax item and left the tariff refund and working-capital items unchanged, although I did not consider them fully validated explanations of the gap. I accepted the design of having the AI identify potential explanations while the code verifies the source evidence and performs the calculations. Just because an item passes the guard does not mean it is financially relevant, which is why I believe my own review is necessary before accepting the results.
 
 **Accepted / changed / rejected, and why:** 
 
@@ -57,6 +60,6 @@
 - **Who decided the adjustment:** Jack Schlueter challenged the model's $83M tax item and specified the method and reason.
 - **Result (code arithmetic):** before adjustment, verified items net to $1,869.00M with $1,617.62M of the $3,486.62M gap not accounted for. After adjustment, $1,823.75M and $1,662.87M. The gap is not resolved.
 
-**Review (Jack Schlueter, date):** 
+**Review (Jack Schlueter, 2026-12-10):** I compared the four figures displayed in the application against the saved records and confirmed that they matched, with all calculations performed in code. I replaced the AI's $83 million tax benefit with $37.75 million because I determined that the net tax provision difference was more comparable to the tax assumptions used in my forecast, as explained in my validation document. I accepted the implementation because it incorporates my correction without modifying the original AI output or guard results, preserving a record of what the AI initially produced. However, I recognize that the FCFF gap remains unresolved, with $1,662.87 million still unaccounted for after my adjustment.
 
 **Accepted / changed / rejected, and why:** 
