@@ -71,7 +71,7 @@ PASS on the system's inputs. FAIL, with five reasons, on the rates the two origi
 
 ## Committee decision
 
-These labels are copied verbatim from `docs/decision-memo.md`. They are the analyst's decision, not computed by the system.
+These labels are copied verbatim from `docs/decision-memo.md`. They are my decision as the analyst, not computed by the system.
 
 - Portfolio action: PILOT
 - System verdict: REVISE

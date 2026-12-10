@@ -48,7 +48,19 @@ What this capstone reused from earlier work and what was written new for it. Eve
 | `records/` | Baseline, locked experiment, AI runs, analyst adjustment, failure demonstration | `9d87eae` to `e6ce5f1` |
 | `docs/`, `README.md`, `CLAUDE.md`, `REUSE.md` | Documentation | various |
 
-`records/locked_changed_input_prediction.md` was written by Jack Schlueter and committed unchanged in `2f8c8d1`.
+I wrote `records/locked_changed_input_prediction.md`; it was committed unchanged in `2f8c8d1`.
+
+## Data sources and terms
+
+| Source | Data | As-of / retrieval date | Saved location |
+|---|---|---|---|
+| FRED/ALFRED, series DGS10 (Federal Reserve H.15) | 10-year Treasury yield, 2026-10-31 and 2026-11-03 vintages | Both vintage CSVs downloaded 2026-11-17 (`project2/dgs10-data-card.md`) | `project2/dgs10_2026-10-31.csv`, `project2/dgs10_2026-11-03.csv`; copies read by the system in `data/` |
+| SEC EDGAR | Costco FY2026 Form 10-K (`cost-20260830.htm`) | Downloaded 2026-12-09T21:35:53Z (`project1/data/sources.md`, entry S18a) | `project1/data/source/cost-20260830.htm`, converted to `project1/data/COST_2026_10-K.md` and `COST_2026_10-K_cashflow_excerpt.md` |
+| StockAnalysis | Costco close, $989.11 | As of the 2026-10-16 close. The retrieval date is not recorded in the repo; Project 1 records first use it on 2026-10-19 (`project1/records/AI-use-log.md`). | `project1/data/market_inputs.json`, with the source URL |
+| Yahoo Finance (Project 2) | SGOV, BND, VT, TIP monthly adjusted closes, Sep 2021–Sep 2026 | Downloaded 2026-10-20 (SGOV, BND, VT) and 2026-10-22 (TIP) (`project2/mandate-source.md`) | `project2/source/*_yahoo.json`, built into `project2/prices.csv` |
+
+- Adjusted closes may be revised on a later download, so a new download may not match the saved files. ALFRED vintages can also be revised later (`project2/dgs10-data-card.md`).
+- I have not independently reviewed each source's terms of use or redistribution terms. This repository states no terms for these sources.
 
 ## Unverified
 
