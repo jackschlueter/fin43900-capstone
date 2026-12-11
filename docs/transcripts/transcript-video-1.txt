@@ -18,7 +18,7 @@ Cleaned from YouTube's automatic captions. Caption errors in names and terms are
 
 [1:11] I built it in Claude Code using Claude Opus 5.5, which built and tested the code and drafted documentation. I used Claude chat to explain concepts, plan the build, and review my drafts. And the third tool I used is GenAI Studio, where gemma4:26b-a4b does one specific job in the system. And before Claude Code wrote anything, I set rules
 
-[1:30] in CLAUDE.md. My API key and the SEC user agent lived only in a git-ignored .env file and must never be printed or logged. TLS verification must never be disabled. And the changed-input experiment must never run until my prediction is committed. Excuse me.
+[1:30] in CLAUDE.md. My API key and the SEC user agent lived only in a git-ignored .env file and must never be printed or logged. TLS verification must never be disabled. And the changed-input experiment must never run until my prediction is committed. Excuse me. [Correction: the committed CLAUDE.md holds the rule never to print, log, or commit .env or GENAI_API_KEY, the rule not to call the AI component before Phase 4, and the experiment lock. The SEC user agent and TLS rules are not in it.]
 
 [1:48] I worked in phases, and for each phase my log records what the AI did and what I accepted, changed, or rejected. Late in the project, from fresh-clone runs by Claude Code, I found two problems a stranger would hit. I chose to document the Streamlit email prompt in the README instead of changing the run command, and I had the failure demonstration stop overwriting the committed
 

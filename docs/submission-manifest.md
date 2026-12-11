@@ -8,10 +8,13 @@ Repository: <https://github.com/jackschlueter/fin43900-capstone>
 |---|---|
 | README | <https://github.com/jackschlueter/fin43900-capstone/blob/main/README.md> |
 | Decision memo | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/decision-memo.md> |
+| Decision memo (PDF, same text) | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/Decision-Memo.pdf> |
 | Validation and AI-use doc | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/validation-and-ai-use.md> |
+| Validation and AI-use doc (PDF, same text) | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/Validation-and-AI-Use.pdf> |
 | AI-use log | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/ai-use-log.md> |
 | Reuse disclosure (REUSE.md) | <https://github.com/jackschlueter/fin43900-capstone/blob/main/REUSE.md> |
 | Launch post | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/launch-post.md> |
+| Environment template (.env.example) | <https://github.com/jackschlueter/fin43900-capstone/blob/main/.env.example> |
 | Video 1 | [FIN 439 Capstone Project Video 1](https://youtu.be/n9QXF5Hw72Y) |
 | Video 1 transcript | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/transcripts/transcript-video-1.txt> |
 | Video 2 | [Fin 439 Capstone Project Video 2](https://youtu.be/EaTUXq_363Y) |
@@ -31,7 +34,7 @@ Videos are on YouTube; transcripts live under `docs/transcripts/` so they do not
 | Timestamp index | 0:00 AI tools and disclosure; 0:25 education statement; 0:44 how the system joins Projects 1 and 2; 1:07 how I directed the AI and the CLAUDE.md rules; 1:48 phases, review log and fresh-clone findings; 2:16 challenge and correction case (tax item); 2:59 where AI helped and where it struggled | 0:00 AI disclosure; 0:25 education statement; 0:40 shared rate and config.json; 1:03 reused vs new; 1:19 Costco FCFF DCF and WACC; 1:59 Meridian optimizer; 2:32 AI component and FCFF gap; 3:14 guard and saved-run mode; 3:59 December 9 run results; 4:18 analyst correction; 4:48 locked prediction and score; 5:19 cross-component test and failure demo; 6:04 tests, fresh clone and limits | 0:00 AI disclosure; 0:25 education statement; 0:35 live system and shared rate; 0:53 Costco value; 1:06 Meridian base portfolio; 1:36 changed-input run and prediction; 2:13 portfolio action: PILOT; 2:39 system verdict: REVISE; 3:07 what the system cannot establish; 3:54 conditions and committee asks |
 | Visibility (Unlisted or Public) | Unlisted | Unlisted | Unlisted |
 | Confirmed viewable while logged out (date checked) | 2026-12-10 (link resolves with no login) | 2026-12-10 (link resolves with no login) | 2026-12-10 (link resolves with no login) |
-| Transcript | `docs/transcripts/transcript-video-1.txt` | `docs/transcripts/transcript-video-2.txt` | `docs/transcripts/transcript-video-3.txt` |
+| Transcript | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/transcripts/transcript-video-1.txt> | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/transcripts/transcript-video-2.txt> | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/transcripts/transcript-video-3.txt> |
 
 ## Frozen files at submission
 
@@ -43,6 +46,8 @@ Each file below was confirmed present at that commit.
 - [x] `REUSE.md`
 - [x] `docs/decision-memo.md`
 - [x] `docs/validation-and-ai-use.md`
+- [x] `docs/Decision-Memo.pdf`, `docs/Validation-and-AI-Use.pdf` (rendered from the .md files; no wording changed)
+- [x] `.env.example`
 - [x] `docs/ai-use-log.md`
 - [x] `docs/launch-post.md`
 - [x] `docs/submission-manifest.md`

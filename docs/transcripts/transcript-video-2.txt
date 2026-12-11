@@ -38,7 +38,7 @@ Cleaned from YouTube's automatic captions. Caption errors in names, terms, and n
 
 [4:39] That left $1,662.87 million unexplained, 47.7% of the gap. The correction made the gap look worse, and I kept it.
 
-[4:48] So for the locked record, I wrote my prediction about the 5.09% to 4.91% change before I ran it. It was committed as 2f8c8d1 at 4:40 PM, and the run was committed as 3e91a01 10 minutes later. I wrote the prediction [unclear in audio]. As my lock says, each of the criteria was scored hit or miss mechanically.
+[4:48] So for the locked record, I wrote my prediction about the 5.09% to 4.91% change before I ran it. It was committed as 2f8c8d1 at 4:40 PM, and the run was committed as 3e91a01 10 minutes later. [Correction: the run was committed about two minutes later, at 4:42:23 PM; see the validation doc.] I wrote the prediction [unclear in audio]. As my lock says, each of the criteria was scored hit or miss mechanically.
 
 [5:07] The caveat is that it's not a blind prediction, because I had already seen the 5/40/0/55 allocation at 4.98%.
 
