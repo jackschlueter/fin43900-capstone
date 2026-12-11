@@ -36,7 +36,7 @@ Videos are on YouTube; transcripts live under `docs/transcripts/` so they do not
 
 ## Frozen files at submission
 
-Final content commit: `f641bbfb0ce8646de342d66860dddd5fbf86151c` (2026-12-10). The only later commit records this hash and ticks the checklist below; it changes no other file.
+Final content commit: `03b6c0f51553f3e8f1cdd2f210c1b9404da3c21c` (2026-12-10). The only later commit records this hash and ticks the checklist below; it changes no other file.
 
 Each file below was confirmed present at that commit.
 
