@@ -1,0 +1,37 @@
+FIN 439 Capstone Project Video 1 (https://youtu.be/n9QXF5Hw72Y), 3:29
+Speaker: Jack Schlueter
+Cleaned from YouTube's automatic captions. Caption errors in names and terms are corrected; the wording is otherwise as spoken.
+
+[0:00] Okay, so I use Claude Code.
+
+[0:08] Okay, start recording. I use Claude Code, Claude Opus 5.5, to build and test the code and draft documentation. I also use Claude chat to help explain concepts, review my drafts, and provide feedback throughout the project.
+
+[0:21] I also use GenAI Studio's gemma4:26b-a4b
+
+[0:25] to identify items in Costco's 10-K excerpt that could explain the FCFF gap, with a code-based guard checking each item before use. The analysis, judgment, and committee decision are mine. This is education, not investment advice. This is an academic project using course-provided and dated public inputs. Its results are for educational purposes only and should not be used... relied upon for actual investment decisions.
+
+[0:44] So this project really joins my two earlier projects into one system. Project 1 values Costco with a free cash flow DCF. Project 2 built the portfolio for the Meridian Foundation reserve. And the system connects them through one shared input, the 10-year Treasury yield, and supports one committee decision.
+
+[1:04] And REUSE.md lists what I reused and what is new.
+
+[1:07] So now, how I directed the AI.
+
+[1:11] I built it in Claude Code using Claude Opus 5.5, which built and tested the code and drafted documentation. I used Claude chat to explain concepts, plan the build, and review my drafts. And the third tool I used is GenAI Studio, where gemma4:26b-a4b does one specific job in the system. And before Claude Code wrote anything, I set rules
+
+[1:30] in CLAUDE.md. My API key and the SEC user agent lived only in a git-ignored .env file and must never be printed or logged. TLS verification must never be disabled. And the changed-input experiment must never run until my prediction is committed. Excuse me.
+
+[1:48] I worked in phases, and for each phase my log records what the AI did and what I accepted, changed, or rejected. Late in the project, from fresh-clone runs by Claude Code, I found two problems a stranger would hit. I chose to document the Streamlit email prompt in the README instead of changing the run command, and I had the failure demonstration stop overwriting the committed
+
+[2:08] record by default.
+
+[2:14] So...
+
+[2:16] One of the cases where I caught the AI is the AI step with Gemma. It suggested certain items that might explain the gap between my 2026 free cash flow to the firm and my 2027 forecast. A code guard checked that each was real: valid format, a word-for-word quote on the cited page, and numbers present in the excerpt. The guard passed the output, but the guard cannot tell whether a number is the right one to use.
+
+[2:36] So I interpreted one item as an $83 million R&D tax benefit, noticed the model had left out a separate $72 million stock compensation tax benefit, and replaced the figure with $37.75 million. That made the unexplained gap bigger; it went to $1,662.87 million.
+
+[2:54] I ended up keeping the harder number.
+
+[2:59] So AI saved me a lot of time integrating the two projects, fixing code problems, and writing tests, and it gave me a starting list for the free cash flow to the firm gap. Where it struggled was deciding whether an item was relevant, and I checked that myself against the 10-K. I wrote my prediction, my recommendations, and my reflections; the analysis, the judgment, and the committee decision are mine.
+
+[3:18] So that's how I built it with AI and where I stepped in. Excuse me.

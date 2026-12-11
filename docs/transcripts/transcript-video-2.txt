@@ -1,0 +1,55 @@
+Fin 439 Capstone Project Video 2 (https://youtu.be/EaTUXq_363Y), 6:35
+Speaker: Jack Schlueter
+Cleaned from YouTube's automatic captions. Caption errors in names, terms, and numbers are corrected where the saved records show the intended value; the wording is otherwise as spoken.
+
+[0:00] So I used Claude Code, Claude Opus 5.5, to build and test the code and draft documentation. I also used Claude chat to help explain concepts, review my drafts, and provide feedback throughout the project. I used GenAI Studio's gemma4:26b-a4b to identify items in Costco's 10-K excerpt that could explain the FCFF gap, with a code-based guard checking each item before use.
+
+[0:25] The analysis, judgments, and committee decision are mine. This is education, not investment advice. It is an academic project using course-provided and public dated, or dated public, inputs. Its results are for educational purposes only and should not be relied upon for actual investment decisions.
+
+[0:40] We're going to go to the shared rate here.
+
+[0:43] So the system has one shared input, the 10-year Treasury yield, series DGS10, taken as an ALFRED vintage, so the value is what was known on the decision date. My config.json holds the decision date, the rate observation date, the vintage, and the rate, and both components read from that one record: the Costco
+
+[1:03] valuation and the Meridian portfolio, built in Projects 1 and 2. What's new in this project is the shared rate, system.py, the AI component, the consistency check, the failure demonstration, and the tests, and REUSE.md lists what I reused.
+
+[1:19] So now, the Costco model is a free cash flow to the firm discounted cash flow from Project 1.
+
+[1:25] The rate enters the cost of equity and the cost of debt, so it moves the weighted average cost of capital. At 5.09%, the base WACC is 8.5101% and the base value is $365.52. At 4.91%, WACC falls to 8.3307%,
+
+[1:45] and value rises to $377.29.
+
+[1:59] So the Meridian side is the Project 2 optimizer. It searches mixes in 5% steps and picks the lowest-volatility mix that meets a 6.5% return hurdle, a 3% liquidity reserve, and a 10% limit on the 95% one-year loss. The base case keeps the 4.30% training return on the 10-year sleeve. The live rate only enters the Signal stress row, so at 5.09% that row is
+
+[2:20] 50% Treasuries and 50% equities, and at 4.91% it becomes 5% bills, 40% Treasuries, and 55% equities.
+
+[2:32] So there it is. Now I want to talk about the AI component. The one load-bearing AI call is in ai/fcff_gap.py, which I've pulled up here. My FY2026 actual free cash flow to the firm is $9,491.2 million and my 2027 forecast is $6,004.58 million,
+
+[2:51] a gap of $3,486.62 million. I wanted to find an explanation in Costco's 10-K excerpt, which is reading
+
+[3:01] work my code cannot do.
+
+[3:07] So, here's the point where it says that [unclear in audio].
+
+[3:14] The model's answer is not trusted. The guard requires valid JSON with the right category, a quote that appears word for word on the page it cites, and numbers that appear in the excerpt on that page. The arithmetic is done in code, in reconcile(), not by the model. Saved-run mode needs no API key and runs the guard again every time. The live call, with the --live-ai flag, needs the key, which stays in the git-ignored .env file.
+
+[3:59] Okay, so the run on December 9th returned four items: a $184 million tariff refund, an $83 million tax item, $2,755 million of accounts payable, and $1,153 million of inventory. Together they explained $1,869 million and left $1,617.62 million unexplained.
+
+[4:18] The guard passed all of it. But passing the guard only shows the number is in the filing, not that it's the right number. So I read the filing, interpreted the $83 million as an R&D tax benefit, and saw the model left out a separate $72 million stock compensation tax benefit. I replaced $83 million with $37.75 million, which is 25% of the $12,251 million pretax income minus the $3,025 million tax provision.
+
+[4:39] That left $1,662.87 million unexplained, 47.7% of the gap. The correction made the gap look worse, and I kept it.
+
+[4:48] So for the locked record, I wrote my prediction about the 5.09% to 4.91% change before I ran it. It was committed as 2f8c8d1 at 4:40 PM, and the run was committed as 3e91a01 10 minutes later. I wrote the prediction [unclear in audio]. As my lock says, each of the criteria was scored hit or miss mechanically.
+
+[5:07] The caveat is that it's not a blind prediction, because I had already seen the 5/40/0/55 allocation at 4.98%.
+
+[5:19] So the cross-component test is check_consistency() in system.py. It compares
+
+[5:26] the decision date, the rate observation date, the vintage, and the rate against the shared configuration. It stops at the first mismatch. failure_demo.py runs it on the rates the original projects used, clears each reported field, and runs it again. The verdict is FAIL, with five reasons. You can see me pull it up right here. I'll run it right here.
+
+[5:46] Um...
+
+[5:48] So: Costco has no vintage, and Meridian's decision date, observation date, vintage, and rate, all four, did not match the system's October 16th record. No model runs in this test, and by default it prints only and does not overwrite the committed record.
+
+[6:04] So now here you can see there are 48 tests and they pass. Claude Code ran a fresh clone. The first failure a clean run hit was the Streamlit email prompt, which is documented. The limits are in the memo: the Meridian return assumptions are not independently validated, 6.51% is before costs, and the AI evidence is one model on one run.
+
+[6:23] So, that's how the system works. The analysis, judgment, and decision are mine.
