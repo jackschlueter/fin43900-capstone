@@ -35,29 +35,29 @@ Videos are on YouTube; transcripts live under `docs/transcripts/` so they do not
 
 ## Frozen files at submission
 
-Final commit hash: TBD
+Final content commit: `1ec75ef50afabb2ea882fbdf1da68e8f4a063a16` (2026-12-10). The only later commit records this hash and ticks the checklist below; it changes no other file.
 
-Check each file at the final commit before submitting.
+Each file below was confirmed present at that commit.
 
-- [ ] `README.md`
-- [ ] `REUSE.md`
-- [ ] `docs/decision-memo.md`
-- [ ] `docs/validation-and-ai-use.md`
-- [ ] `docs/ai-use-log.md`
-- [ ] `docs/launch-post.md`
-- [ ] `docs/submission-manifest.md`
-- [ ] `docs/transcripts/transcript-video-1.txt`
-- [ ] `docs/transcripts/transcript-video-2.txt`
-- [ ] `docs/transcripts/transcript-video-3.txt`
-- [ ] `records/visible_output.md`
-- [ ] `records/baseline_2026-10-16/`
-- [ ] `records/experiment_rate_2026-11-02/`
-- [ ] `records/locked_changed_input_prediction.md`
-- [ ] `records/cross_component_failure_demo.md`
-- [ ] `records/ai_runs/`
-- [ ] `records/analyst_adjustments.json`
-- [ ] `config.json`, `config.py`, `shared_rate.py`, `system.py`, `failure_demo.py`, `app.py`, `ai/fcff_gap.py`
-- [ ] Tests: `test_shared_rate.py`, `test_system.py`, `test_ai_guard.py`, `test_app.py`, `test_failure_demo.py`
+- [x] `README.md`
+- [x] `REUSE.md`
+- [x] `docs/decision-memo.md`
+- [x] `docs/validation-and-ai-use.md`
+- [x] `docs/ai-use-log.md`
+- [x] `docs/launch-post.md`
+- [x] `docs/submission-manifest.md`
+- [x] `docs/transcripts/transcript-video-1.txt`
+- [x] `docs/transcripts/transcript-video-2.txt`
+- [x] `docs/transcripts/transcript-video-3.txt`
+- [x] `records/visible_output.md`
+- [x] `records/baseline_2026-10-16/`
+- [x] `records/experiment_rate_2026-11-02/`
+- [x] `records/locked_changed_input_prediction.md`
+- [x] `records/cross_component_failure_demo.md`
+- [x] `records/ai_runs/`
+- [x] `records/analyst_adjustments.json`
+- [x] `config.json`, `config.py`, `shared_rate.py`, `system.py`, `failure_demo.py`, `app.py`, `ai/fcff_gap.py`
+- [x] Tests: `test_shared_rate.py`, `test_system.py`, `test_ai_guard.py`, `test_app.py`, `test_failure_demo.py`
 
 ## AI component
 
