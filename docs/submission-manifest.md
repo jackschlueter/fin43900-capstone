@@ -8,9 +8,7 @@ Repository: <https://github.com/jackschlueter/fin43900-capstone>
 |---|---|
 | README | <https://github.com/jackschlueter/fin43900-capstone/blob/main/README.md> |
 | Decision memo | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/decision-memo.md> |
-| Decision memo (PDF, same text) | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/Decision-Memo.pdf> |
 | Validation and AI-use doc | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/validation-and-ai-use.md> |
-| Validation and AI-use doc (PDF, same text) | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/Validation-and-AI-Use.pdf> |
 | AI-use log | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/ai-use-log.md> |
 | Reuse disclosure (REUSE.md) | <https://github.com/jackschlueter/fin43900-capstone/blob/main/REUSE.md> |
 | Launch post | <https://github.com/jackschlueter/fin43900-capstone/blob/main/docs/launch-post.md> |
@@ -46,7 +44,6 @@ Each file below was confirmed present at that commit.
 - [x] `REUSE.md`
 - [x] `docs/decision-memo.md`
 - [x] `docs/validation-and-ai-use.md`
-- [x] `docs/Decision-Memo.pdf`, `docs/Validation-and-AI-Use.pdf` (rendered from the .md files; no wording changed)
 - [x] `.env.example`
 - [x] `docs/ai-use-log.md`
 - [x] `docs/launch-post.md`
